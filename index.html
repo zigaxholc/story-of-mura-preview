@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en" class="lock">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Story of Mura</title>
+    <meta
+      name="description"
+      content="An interactive scroll story about Mura, once Slovenia’s most iconic fashion brand, and the river and town it was named after."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Story of Mura" />
+    <meta
+      property="og:description"
+      content="An interactive scroll story about Mura, once Slovenia’s most iconic fashion brand."
+    />
+    <meta property="og:url" content="https://veronikapostrak.github.io/story-of-mura/" />
+    <meta property="og:image" content="https://veronikapostrak.github.io/story-of-mura/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mura logo on a dark background" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://veronikapostrak.github.io/story-of-mura/share.png"
+    />
+
+    <script>
+      /* tablets (8. 12.): portrait = mobile version, scaled up (virtual width ~ short side / 1.7) */
+      (function () {
+        var touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+        if (!touch) return;
+        var short = Math.min(screen.width, screen.height),
+          tablet = short >= 700,
+          portrait = function () {
+            return innerHeight >= innerWidth;
+          };
+        var startP = portrait();
+        window.__tablet = tablet;
+        if (tablet && startP) {
+          var w = Math.max(440, Math.min(600, Math.round(short / 1.7)));
+          document.querySelectorAll('meta[name=viewport]').forEach(function (m) {
+            m.setAttribute('content', 'width=' + w);
+          });
+        }
+        /* opened in landscape and then turned upright: reload once so the portrait (mobile) layout is built */
+        addEventListener('resize', function () {
+          clearTimeout(window.__ot);
+          window.__ot = setTimeout(function () {
+            if (!startP && portrait()) location.reload();
+          }, 250);
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./bundle/index-XmTpAqdb.js"></script>
+    <link rel="stylesheet" crossorigin href="./bundle/index-BAzFZ6Oc.css">
+  </head>
+  <body>
+    <header id="hd">
+      <button id="snd" class="off" aria-label="Toggle sound" aria-pressed="false">
+        <span class="sl">Sound</span
+        ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div id="ctitle" aria-live="polite"><span class="ct">00 Intro</span></div>
+      <div id="navwrap">
+        <button id="cur" aria-expanded="false" aria-label="Open chapters">Chapters</button>
+        <ul id="nav"></ul>
+      </div>
+    </header>
+    <div id="curtain"></div>
+    <div id="cursor" aria-hidden="true"></div>
+    <div id="clab" aria-hidden="true"></div>
+    <div id="hv" aria-hidden="true"><img alt="" /></div>
+
+    <!-- 00 + 01 -->
+    <section class="ch" id="c01" data-title="01 The River">
+      <div class="stage">
+        <div id="intro">
+          <h1 id="ih">
+            This is the story of Mura, <br />the Slovenian factory that
+            <span class="hw" id="dac">dressed a country.</span>
+          </h1>
+          <p class="ib">Best experienced with sound.</p>
+        </div>
+        <div id="rTitle" class="disp">Mura is a <span>river</span></div>
+        <div id="mapBox">
+          <div id="mapIn">
+            <img
+              id="mapImg"
+              src="assets/map_final.webp"
+              alt="Relief map of the Alps and the Pannonian plain with the Mura river"
+              width="1631"
+              height="1101"
+            />
+            <svg viewBox="0 0 1512 982" preserveAspectRatio="none">
+              <defs>
+                <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.9"
+                    numOctaves="2"
+                    seed="3"
+                    result="n"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="n"
+                    scale="2.5"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="d"
+                  />
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="3.2"
+                    numOctaves="1"
+                    seed="8"
+                    result="g"
+                  />
+                  <feColorMatrix
+                    in="g"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.05"
+                    result="ga"
+                  />
+                  <feComposite in="d" in2="ga" operator="in" />
+                </filter>
+              </defs>
+              <path
+                id="river"
+                d="M186.4,329.0 L191.2,323.1 L194.7,320.9 L195.9,321.1 L198.5,322.9 L199.2,325.1 L201.7,327.3 L213.8,336.1 L217.7,336.0 L222.8,337.8 L231.8,343.4 L241.9,345.2 L254.3,350.6 L259.5,349.8 L262.4,345.6 L277.9,344.6 L286.7,347.3 L292.3,346.3 L300.2,338.1 L307.1,335.2 L308.7,333.4 L310.6,333.2 L313.0,330.8 L317.0,330.2 L322.3,332.3 L323.7,336.0 L325.1,343.6 L324.8,345.7 L322.5,349.3 L322.8,351.3 L326.1,352.9 L333.4,352.2 L338.9,354.3 L340.7,354.0 L342.0,355.3 L348.0,356.2 L354.6,352.4 L355.0,351.0 L356.9,350.6 L358.3,348.8 L365.3,347.6 L369.1,348.4 L373.7,346.2 L375.4,346.7 L376.4,344.6 L378.5,344.8 L380.2,341.2 L381.7,340.9 L382.4,338.4 L384.0,338.8 L386.3,336.9 L391.0,336.9 L393.2,338.2 L395.9,338.1 L398.3,339.8 L402.0,339.6 L408.4,341.4 L408.4,340.4 L410.4,339.5 L413.6,340.2 L416.5,338.8 L418.5,339.3 L419.2,337.1 L421.8,336.0 L435.6,339.7 L436.9,337.2 L439.3,337.2 L441.2,336.1 L442.6,336.5 L444.3,331.5 L447.9,330.9 L450.3,327.6 L452.4,326.9 L458.1,327.0 L460.4,328.6 L466.5,326.1 L472.8,325.2 L478.5,328.3 L484.0,325.6 L487.5,326.4 L489.6,323.1 L495.5,319.2 L495.5,317.4 L500.4,317.0 L499.6,314.1 L501.5,312.7 L500.7,310.5 L504.2,305.0 L505.4,299.5 L508.6,298.2 L511.5,294.2 L514.7,294.1 L516.5,292.9 L518.6,293.6 L519.7,295.2 L522.8,293.7 L527.5,294.6 L529.8,297.7 L532.1,294.7 L533.7,295.4 L536.0,294.7 L538.7,296.4 L541.0,294.9 L543.4,296.0 L543.7,297.5 L547.8,297.2 L548.9,299.0 L548.8,301.8 L551.7,303.6 L553.6,303.5 L556.1,306.6 L558.0,305.8 L559.5,307.4 L559.8,309.4 L563.5,308.7 L567.8,310.7 L571.6,310.6 L573.2,311.8 L575.4,310.9 L573.7,309.5 L573.9,307.2 L579.1,307.7 L583.1,309.2 L585.3,307.6 L584.9,305.7 L585.8,304.8 L587.4,306.2 L589.6,305.5 L588.6,307.7 L589.1,309.6 L591.6,311.6 L593.8,309.8 L593.7,306.9 L596.9,306.2 L598.2,304.7 L602.4,306.4 L604.9,302.9 L607.3,304.9 L611.8,300.5 L614.9,302.1 L618.8,299.7 L624.5,298.4 L625.2,296.5 L623.7,294.1 L625.1,291.2 L623.5,283.0 L626.5,283.7 L628.2,281.6 L630.1,280.8 L631.1,278.3 L636.3,275.5 L644.4,276.0 L643.5,272.8 L645.8,271.8 L644.2,270.3 L645.5,266.4 L647.1,264.9 L653.1,262.6 L653.2,256.1 L655.3,256.1 L656.3,255.0 L657.7,251.6 L656.7,249.2 L659.5,249.8 L661.1,246.4 L663.4,245.9 L665.1,241.9 L667.4,241.6 L669.1,243.4 L672.5,241.3 L675.5,240.9 L677.7,241.9 L679.7,240.3 L679.0,238.2 L681.7,238.4 L683.1,239.9 L685.5,238.1 L686.0,236.0 L685.2,232.6 L687.0,230.9 L689.2,231.9 L690.9,230.0 L692.9,231.2 L696.6,231.1 L695.9,228.1 L698.1,227.3 L698.5,226.0 L697.2,222.0 L695.4,220.3 L697.3,217.8 L698.5,217.9 L698.1,219.9 L699.9,221.5 L700.7,217.7 L707.2,218.6 L707.7,217.0 L707.1,215.2 L710.5,215.8 L713.2,213.8 L713.6,212.3 L715.3,213.4 L721.3,211.2 L724.2,211.7 L730.4,206.9 L732.4,209.4 L736.6,210.4 L738.6,212.7 L740.5,211.2 L742.4,211.6 L744.3,210.2 L752.7,208.2 L754.1,210.9 L753.5,214.1 L754.8,216.0 L756.8,216.4 L759.1,215.3 L760.9,216.4 L759.7,223.7 L764.2,224.6 L768.5,226.9 L769.0,231.6 L772.1,234.8 L773.6,241.6 L776.3,244.1 L780.4,251.4 L778.2,254.6 L768.5,258.8 L760.7,260.8 L760.0,261.8 L760.2,263.0 L763.3,264.0 L767.2,266.8 L766.7,268.2 L762.2,271.4 L762.5,275.0 L760.6,277.7 L762.1,284.3 L764.6,284.7 L766.5,283.5 L769.8,287.9 L768.1,290.6 L769.1,293.2 L768.3,295.8 L770.6,298.6 L771.1,301.6 L770.9,302.6 L768.4,304.1 L766.0,308.3 L763.5,309.7 L763.8,312.7 L762.6,317.4 L765.0,320.8 L766.1,324.5 L764.7,328.0 L765.8,329.2 L769.6,329.9 L772.6,333.0 L779.2,334.1 L780.3,336.8 L782.4,338.6 L786.7,338.7 L791.4,343.2 L796.2,350.7 L797.2,354.5 L797.0,359.2 L799.4,368.1 L801.8,371.3 L806.7,385.7 L817.1,407.6 L817.8,413.7 L816.9,417.1 L815.8,418.9 L812.3,420.6 L811.8,422.3 L815.8,428.9 L819.2,430.8 L824.1,435.9 L825.5,439.6 L825.3,442.8 L829.3,451.2 L841.2,464.6 L841.2,476.9 L837.7,482.2 L836.1,491.5 L839.1,500.5 L847.6,503.4 L859.2,510.6 L868.0,510.3 L873.4,513.6 L880.9,514.9 L886.4,513.1 L890.4,514.0 L894.9,513.5 L903.7,506.8 L914.4,503.6 L924.3,504.1 L936.0,508.6 L946.9,517.8 L957.4,519.6 L962.2,521.6 L965.5,528.1 L969.9,529.4 L975.4,533.9 L979.6,536.0 L982.0,540.8 L984.8,542.0 L987.3,545.4 L987.9,548.0 L991.7,551.0 L995.5,550.8 L999.5,552.4 L1004.1,554.6 L1005.9,556.5 L1008.8,557.0 L1014.9,560.6 L1018.1,561.1 L1026.4,566.6 L1032.6,576.3 L1043.9,582.4 L1046.8,586.4 L1050.0,586.6 L1052.3,588.2 L1059.4,586.0 L1064.5,582.5 L1073.6,584.9 L1078.1,584.0 L1085.0,586.7 L1091.0,591.9 L1097.0,590.0 L1098.7,593.5 L1102.0,593.8 L1109.0,601.1 L1114.9,602.2 L1112.6,605.9 L1115.4,607.6 L1119.0,606.4 L1120.1,609.1 L1123.1,608.4 L1123.3,610.0 L1125.1,610.0 L1126.9,611.8 L1129.1,612.3 L1130.9,611.0 L1130.9,613.2 L1132.8,612.4 L1133.3,610.3 L1135.5,609.7 L1137.1,612.7 L1138.0,612.8 L1138.3,610.8 L1139.7,610.2 L1142.0,612.5 L1143.9,612.8 L1143.9,614.5 L1146.6,612.8 L1147.3,613.5 L1146.9,615.4 L1148.7,615.2 L1149.8,613.3 L1151.9,614.5 L1154.0,614.1 L1154.9,615.4 L1157.3,616.0 L1156.3,620.0 L1157.7,621.0 L1159.4,619.2 L1160.4,619.5 L1159.5,622.8 L1162.2,624.8 L1162.0,626.8 L1163.8,628.5 L1163.9,631.0 L1167.5,635.8 L1168.5,639.1 L1172.0,641.6 L1172.2,644.8 L1173.8,644.6 L1174.5,640.6 L1175.8,640.0 L1179.7,641.8 L1178.2,644.3 L1178.8,646.5 L1181.4,647.0 L1182.4,645.3 L1183.5,645.7 L1183.6,649.1 L1184.4,650.1 L1186.1,649.6 L1186.7,646.9 L1188.1,646.2 L1189.0,647.2 L1188.8,649.6 L1189.9,650.5 L1192.8,646.3 L1194.5,646.0 L1197.4,647.4 L1197.5,650.7 L1200.5,650.5 L1202.0,652.1 L1204.0,652.1 L1204.1,654.6 L1205.6,654.4 L1206.2,651.1 L1207.4,651.3 L1208.1,652.7 L1206.7,654.4 L1206.8,656.0 L1210.9,656.4 L1211.6,661.1 L1215.7,659.7 L1214.4,663.9 L1215.5,665.1 L1218.2,665.1 L1217.0,667.7 L1217.5,668.6 L1219.8,668.0 L1217.2,672.5 L1218.8,676.5 L1218.1,679.6 L1219.3,681.4"
+              />
+            </svg>
+            <div id="dot"></div>
+            <div id="msLab">Murska Sobota</div>
+          </div>
+        </div>
+        <p id="rTxt1" class="rtxt small">
+          It rises in the Alps and flows <span class="xb">464 kilometers</span> east, through
+          Austria and Slovenia, until it joins the Drava river in Croatia. Its name probably means
+          <span class="xb">dark water.</span> For eighty years, it was also a
+          <span class="xb">textile factory.</span>
+        </p>
+        <p id="rTxt2" class="rtxt small" hidden></p>
+        <div id="loader">
+          <div id="logo">
+            <svg viewBox="0 0 740.49 247.31" aria-label="Mura">
+              <defs>
+                <mask id="ovM" maskUnits="userSpaceOnUse">
+                  <path
+                    id="ovR"
+                    d="M7,123.65 A116.65,116.65 0 0 1 123.65,7 H616.85 A116.65,116.65 0 0 1 733.5,123.65 A116.65,116.65 0 0 1 616.85,240.3 H123.65 A116.65,116.65 0 0 1 7,123.65"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="32"
+                    stroke-linecap="butt"
+                    style="stroke-dasharray: 0 99999; visibility: hidden"
+                  />
+                </mask>
+                <clipPath id="wdC">
+                  <rect id="wdR" x="0" y="0" width="0" height="247.31" />
+                </clipPath>
+                <clipPath id="blC"><rect x="0" y="0" width="741" height="204.6" /></clipPath>
+              </defs>
+              <path
+                mask="url(#ovM)"
+                d="M6.5,123.65 A117.15,117.15 0 0 1 123.65,6.5 H616.84 A117.15,117.15 0 0 1 733.99,123.65 A117.15,117.15 0 0 1 616.84,240.81 H123.65 A117.15,117.15 0 0 1 6.5,123.65 Z"
+                fill="none"
+                stroke="#f4f2ef"
+                stroke-width="13"
+              />
+              <g clip-path="url(#wdC)">
+                <g fill="none" stroke="#f4f2ef" stroke-width="27" stroke-linejoin="round">
+                  <g clip-path="url(#blC)">
+                    <path d="M72.8,215 L188.6,56.5 V191.1 L286.9,56.5 V215" />
+                    <path d="M437.3,215 V43.6" stroke-linejoin="miter" />
+                    <path d="M437.3,57.1 H483.5 A33.95,33.95 0 0 1 483.5,125 H470 L519.3,215" />
+                    <path d="M551.8,215 V57.5 L668.1,215" />
+                  </g>
+                  <path d="M321.6,43.3 V152.7 A41.1,41.1 0 0 0 403.8,152.7 V43.3" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div id="hint">Scroll to begin</div>
+        </div>
+        <svg id="cloth" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#dcd9d1" />
+              <stop offset=".45" stop-color="#efede8" />
+              <stop offset="1" stop-color="#f4f2ef" />
+            </linearGradient>
+          </defs>
+          <path id="clothPath" fill="url(#cg)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="ch pat" id="c02" data-snd data-title="02 First Workshops" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div id="g02">
+        <div id="ph02">
+          <figure class="pf">
+            <img
+              src="assets/f02_2.webp"
+              alt="Seamstresses at sewing machines in an early Murska Sobota workshop"
+              width="1100"
+              height="779"
+            />
+          </figure>
+          <figure class="pf">
+            <img
+              src="assets/f02_1.webp"
+              alt="Group portrait of the workshop's seamstresses"
+              width="1100"
+              height="772"
+            />
+          </figure>
+          <figure class="pf">
+            <img
+              src="assets/f02_3.webp"
+              alt="Workers sewing at long rows of machines in a factory hall"
+              width="1100"
+              height="877"
+            />
+          </figure>
+        </div>
+        <div id="tx02w">
+          <div id="tx02">
+            <h2 class="big">
+              <span class="k">Murska Sobota</span>, a small town in north-eastern Slovenia
+            </h2>
+            <p class="small" id="p02">
+              In <span class="xb">1925</span>, the merchant Janez Cvetič and his wife Irma began
+              sewing men’s underwear with four helpers and four foot-powered machines. Soon after,
+              the craftsman Ludvik Šiftar opened a similar workshop. Within ten years, both had
+              grown into <span class="xb">factories.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="ch pat" id="c03" data-snd data-title="03 Workers" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <div id="yr3" aria-hidden="true">1925</div>
+        <div id="t3">
+          <p class="small" id="t3a">
+            After the Second World War, the two factories were taken over by the state and merged
+            into one company with around 600 workers: <span class="xb">Mura.</span>
+          </p>
+          <p class="small" id="t3b">
+            The ministry decided to close the factory. The workers protested publicly, and the
+            <span class="ua hv" id="fso" data-img="assets/factory-old.webp"
+              >factory stayed open</span
+            >, although with less than half of its people.
+          </p>
+        </div>
+        <div id="wk3">
+          <img
+            src="assets/worker3.webp"
+            alt="A Mura worker carrying a large bundle of fabric on her shoulder"
+            width="1006"
+            height="681"
+          />
+        </div>
+        <p class="capb" id="cap03">Photo • Jože Kološa “Kološ”</p>
+        <p class="capb" id="hu03">Hold the underlined words</p>
+        <div id="pr3">
+          <img
+            src="assets/protested.webp"
+            alt="People crowding in front of a Mura shop in winter"
+            width="1600"
+            height="1100"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="ch pat" id="c04" data-snd data-title="04 The Work" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <div id="h04">
+          <h2 class="big">Many <span class="k">hands</span></h2>
+          <p class="small">
+            In 1961, Mura opened a new factory and its own school for seamstresses and tailors. By
+            the end of the 1980s, it <span class="xb">employed 6,500 people</span>, 80 to 85 percent
+            of them women, and around a quarter of the Pomurje region was connected to it. Mura
+            built flats, ran buses from the villages and had its own clinic.
+          </p>
+        </div>
+        <div id="strip"></div>
+        <div id="arr4">
+          <button type="button" class="ar" id="ar4l" aria-label="Previous image">
+            <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23.5" />
+              <path d="M27 32L17 24L27 16" />
+            </svg></button
+          ><button type="button" class="ar" id="ar4r" aria-label="Next image">
+            <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23.5" />
+              <path d="M21 32L31 24L21 16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="ch pat" id="c05" data-snd data-title="05 Wardrobe" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <p class="capb" id="sw5">Swipe the coats</p>
+        <p id="t05">
+          Mura began with men’s <span class="u hv" data-img="assets/h05_shirts.webp">shirts</span>,
+          some embroidered with a black rose or a golden tower, and soon added coats, trousers,
+          jackets and <span class="u hv" data-img="assets/h05_suits.webp">suits</span>, cut even for
+          men of unusual sizes. From 1973, women could choose from
+          <span class="u hv" data-img="assets/h05_dresses.webp">dresses</span>, two-pieces, skirts
+          and <span class="u hv" data-img="assets/h05_coats.webp">coats</span>, with up to 300
+          models in a single collection. Mura’s coats became a byword for quality, while the casual
+          <span class="u hv" data-img="assets/h05_muralist_line.webp">Muralist line</span> brought
+          young people into the brand.
+        </p>
+        <div id="wr5">
+          <div id="manq">
+            <img src="assets/lutka2.webp" alt="Tailor's mannequin" width="329" height="1400" />
+          </div>
+          <img class="jk" src="assets/coat/c1.webp" alt="A Mura coat" width="406" height="900" />
+          <img class="jk" src="assets/coat/c2.webp" alt="" width="477" height="900" />
+          <img class="jk" src="assets/coat/c3.webp" alt="" width="493" height="900" />
+          <img class="jk" src="assets/coat/c4.webp" alt="" width="378" height="900" />
+          <img class="jk" src="assets/coat/c5.webp" alt="" width="403" height="900" />
+          <img class="jk" src="assets/coat/c6.webp" alt="" width="470" height="900" />
+          <img class="jk" src="assets/coat/c7.webp" alt="" width="558" height="900" />
+          <img class="jk" src="assets/coat/c8.webp" alt="" width="412" height="900" />
+          <div id="arr5">
+            <button type="button" class="ar" id="ar5l" aria-label="Previous coat">
+              <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23.5" />
+                <path d="M27 32L17 24L27 16" />
+              </svg></button
+            ><button type="button" class="ar" id="ar5r" aria-label="Next coat">
+              <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23.5" />
+                <path d="M21 32L31 24L21 16" />
+              </svg>
+            </button>
+          </div>
+          <div id="tag5" aria-live="polite">
+            <div class="sw">
+              <img src="assets/tag2.webp" alt="" width="868" height="1200" />
+              <div class="tt">
+                <span class="nm"></span><span class="pr">OG Price: <b></b></span
+                ><span class="eq">2026 Equivalent: <b></b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="ch pat dk" id="c06" data-title="06 Catalogue" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <h2 class="big ttl" id="h06">
+          Before online shops, there were <span class="k">catalogues</span>
+        </h2>
+        <div id="catTxt">
+          <p>
+            Every season, Mura presented its new collections in
+            <span class="u hv" data-img="assets/h06_catalogues.webp">printed catalogues</span>, made
+            with advertising agencies and well-known photographers. They were shot in studios, on
+            the <span class="u hv" data-img="assets/h06_street.webp">street</span>, in shops and in
+            <span class="u hv" data-img="assets/h06_country.webp">places across the country</span>,
+            and showed not only the clothes but a whole way of life. Today, they are a time capsule
+            of changing fashion.
+          </p>
+          <span class="lt">Leaf through one</span>
+        </div>
+        <div id="cat"><div id="bk3"></div></div>
+        <p class="capb" id="lt6">Leaf through one</p>
+        <div id="arr6">
+          <button type="button" class="ar lt" id="ar6l" aria-label="Previous page">
+            <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23.5" />
+              <path d="M27 32L17 24L27 16" />
+            </svg></button
+          ><button type="button" class="ar lt" id="ar6r" aria-label="Next page">
+            <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23.5" />
+              <path d="M21 32L31 24L21 16" />
+            </svg>
+          </button>
+        </div>
+        <p class="capb">Catalogue Autumn/Winter • 2000/01</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="ch dk pat" id="c07" data-title="07 Advertisements" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <h2 class="big ttl c" id="h07">
+          Before social media, there were <span class="k">advertisements</span>
+        </h2>
+        <div id="vbox">
+          <video
+            id="ad"
+            src="assets/ad1.mp4"
+            poster="assets/ad1_poster.webp"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Video advertisement for the Muralisti line, 1982"
+          ></video
+          ><button id="vbtn" type="button" aria-pressed="false">Video sound: off</button
+          ><button id="vplay" type="button" aria-label="Pause video">
+            <span class="i-pause"
+              ><svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  d="M30 0C46.5685 0 60 13.4315 60 30C60 46.5685 46.5685 60 30 60C13.4315 60 0 46.5685 0 30C0 13.4315 13.4315 0 30 0ZM18 43H27V17H18V43ZM33 17V43H42V17H33Z"
+                  fill="#F4F2EF"
+                /></svg></span
+            ><span class="i-play"
+              ><svg viewBox="0 0 60 60" aria-hidden="true">
+                <path
+                  d="M30 0C46.5685 0 60 13.4315 60 30C60 46.5685 46.5685 60 30 60C13.4315 60 0 46.5685 0 30C0 13.4315 13.4315 0 30 0ZM21.5 42.9902L44 30L21.5 17.0098V42.9902Z"
+                  fill="#F4F2EF"
+                /></svg
+            ></span></button
+          ><button id="vbig" type="button" aria-label="Enlarge video">
+            <span class="i-big"
+              ><svg viewBox="0 0 51 39" aria-hidden="true">
+                <path
+                  d="M1.5 28.5V37H13V38.5H0V28.5H1.5ZM50.5 28.5V38.5H37.5V37H49V28.5H50.5ZM13 0V1.5H1.5V10H0V0H13ZM50.5 0V10H49V1.5H37.5V0H50.5Z"
+                  fill="#F4F2EF"
+                /></svg></span
+            ><span class="i-small"
+              ><svg viewBox="0 0 51 39" aria-hidden="true">
+                <path
+                  d="M13 38.5H11.5V30H0V28.5H13V38.5ZM50.5 28.5V30H39V38.5H37.5V28.5H50.5ZM13 10H0V8.5H11.5V0H13V10ZM39 8.5H50.5V10H37.5V0H39V8.5Z"
+                  fill="#F4F2EF"
+                /></svg
+            ></span>
+          </button>
+        </div>
+        <p class="small" id="t07">
+          Mura’s advertisements brought the brand into living rooms across
+          <b class="xb">Yugoslavia.</b>
+        </p>
+        <p class="capb" id="cap07">Video advertisement Muralisti • 1982</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="ch" id="c08" data-title="08 Bags" data-silent>
+      <div class="stage">
+        <p class="capb hu" id="hu08">Hold the underlined words</p>
+        <div id="bags08" aria-hidden="true">
+          <img class="bg8" src="assets/bag/b1.webp" alt="" width="347" height="647" /><img
+            class="bg8"
+            src="assets/bag/b2.webp"
+            alt=""
+            width="458"
+            height="700"
+          /><img class="bg8" src="assets/bag/b3.webp" alt="" width="659" height="700" /><img
+            class="bg8"
+            src="assets/bag/b4.webp"
+            alt=""
+            width="454"
+            height="700"
+          /><img class="bg8" src="assets/bag/b5.webp" alt="" width="618" height="700" /><img
+            class="bg8"
+            src="assets/bag/b6.webp"
+            alt=""
+            width="504"
+            height="700"
+          /><img class="bg8" src="assets/bag/b7.webp" alt="" width="450" height="700" /><img
+            class="bg8"
+            src="assets/bag/b8.webp"
+            alt=""
+            width="457"
+            height="700"
+          />
+        </div>
+        <h2 id="h08"><span class="g">Mura</span><br />Shopper</h2>
+        <p class="small" id="t08">
+          You could spot one from far away.
+          <span class="u hv" data-img="assets/h08_bags.webp">The bags</span> carried the brand out
+          of <span class="u hv" data-img="assets/h08_store.webp">the shop</span> and into the
+          streets.
+        </p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="ch pat" id="c09" data-title="09 Dressing a Country" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <p id="t09">
+          In 1974, every fifth Yugoslav bought a Mura shirt and every fourteenth a Mura suit. By
+          1985, Mura was the largest
+          <span class="u hv" data-img="assets/h09_0.webp">Yugoslav</span> exporter of ready-to-wear
+          clothing to the West. Presidents, musicians,
+          <span class="u hv" data-img="assets/h09_1.webp">athletes</span> and even future
+          <span class="u hv" data-img="assets/h09_2.webp">first ladies</span> wore it.
+        </p>
+        <div id="ppl" aria-hidden="true"></div>
+        <p class="capb" id="cap09" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="ch dk" id="c10" data-title="10 A Market Lost" data-silent>
+      <div class="stage">
+        <p class="capb hu" id="hu10">Hold the underlined words</p>
+        <svg id="yuS" viewBox="93 33 813 706" aria-hidden="true">
+          <defs>
+            <clipPath id="yuClip">
+              <path
+                id="yu89p"
+                d="M437.5 517.5 L438.8 518.8 L441.0 519.8 L444.0 519.8 L445.5 520.5 L447.0 520.5 L448.8 521.5 L450.0 521.2 L449.5 520.5 L447.8 520.2 L441.8 517.0 L438.8 517.0 Z M387.2 518.5 L387.5 519.8 L390.0 521.8 L393.5 521.5 L395.0 520.0 L395.0 518.8 L392.8 517.0 L389.0 517.0 Z M430.5 516.0 L430.5 517.2 L431.2 517.8 L435.0 517.8 L436.2 517.2 L433.8 515.0 L432.0 515.0 Z M325.0 486.2 L326.2 489.5 L327.0 490.2 L328.2 490.5 L336.5 487.5 L337.8 485.2 L337.2 484.0 L335.8 483.0 L332.8 482.0 L329.0 482.0 L326.2 483.5 Z M355.0 470.5 L355.5 471.8 L357.0 472.8 L369.0 476.8 L371.8 476.8 L374.0 477.8 L398.5 477.8 L399.5 477.0 L399.5 475.8 L398.5 475.0 L394.0 475.0 L391.8 474.0 L379.2 473.8 L373.5 468.2 L370.8 467.0 L368.0 467.0 L365.8 468.0 L358.0 468.0 L355.5 469.2 Z M355.0 454.2 L355.8 456.5 L357.2 458.0 L362.2 460.5 L364.8 460.8 L367.0 461.8 L385.8 461.8 L388.5 460.5 L390.2 458.8 L390.8 457.5 L390.2 456.0 L388.5 454.2 L382.5 451.2 L380.0 451.0 L377.8 450.0 L373.0 450.0 L370.8 449.0 L360.0 449.0 L357.5 448.2 L356.0 450.0 L356.0 451.8 Z M338.2 446.8 L338.5 448.5 L346.2 452.5 L347.5 452.8 L349.0 451.8 L349.0 450.8 L344.5 447.2 L340.8 446.0 L339.2 446.0 Z M240.8 377.5 L240.8 379.5 L244.2 385.5 L246.2 387.5 L249.8 389.2 L251.2 389.2 L251.2 387.0 L241.8 377.5 Z M226.5 361.8 L226.5 362.8 L230.0 366.2 L232.2 367.2 L234.5 370.5 L235.8 371.0 L236.5 370.5 L236.5 369.5 L235.8 368.5 L233.5 367.5 L227.8 361.5 Z M180.2 243.8 L176.5 245.5 L177.0 248.8 L178.2 251.5 L181.8 256.2 L183.8 260.2 L184.2 262.5 L186.0 266.0 L186.0 270.5 L184.5 272.0 L180.2 272.0 L179.0 273.5 L181.0 279.0 L181.2 281.5 L182.8 283.2 L184.0 286.0 L184.2 289.5 L186.0 292.0 L186.0 296.5 L185.0 297.8 L183.0 298.5 L182.0 300.5 L185.0 307.0 L185.0 310.5 L185.8 311.5 L187.0 311.5 L187.8 310.5 L187.8 307.2 L188.8 306.0 L192.8 305.8 L194.8 306.5 L195.8 305.8 L196.2 304.5 L195.5 301.2 L192.8 295.8 L192.8 290.0 L191.8 287.8 L191.8 282.0 L190.8 279.8 L190.8 275.0 L191.8 272.8 L191.8 271.0 L192.8 268.2 L192.2 267.0 L187.0 261.5 L186.0 259.5 L185.5 257.2 L183.8 253.8 L183.8 246.0 L183.2 245.0 L182.0 243.8 Z M106.2 105.2 L103.0 111.0 L103.0 115.8 L104.2 118.2 L107.0 119.8 L112.5 120.0 L118.2 123.5 L121.5 123.8 L123.0 125.2 L122.8 129.5 L117.5 134.8 L116.2 135.2 L113.2 138.2 L111.0 143.0 L111.0 145.8 L112.2 147.5 L115.0 148.8 L120.5 148.8 L122.0 150.2 L122.0 153.8 L119.0 161.0 L119.2 166.5 L122.2 169.5 L124.8 169.8 L127.5 171.0 L130.2 173.5 L133.5 175.0 L137.8 179.2 L143.0 188.0 L142.8 192.5 L140.5 194.8 L137.0 195.0 L134.5 194.2 L132.2 196.2 L130.8 198.5 L126.8 200.0 L122.0 200.0 L120.5 201.0 L119.0 203.8 L115.2 204.2 L113.2 206.5 L114.0 209.0 L114.0 212.8 L117.0 220.0 L117.0 222.8 L120.0 228.0 L120.0 241.8 L123.0 248.0 L123.2 252.5 L124.2 254.5 L129.8 260.2 L130.2 261.5 L133.8 265.2 L135.8 268.2 L137.0 271.0 L138.0 276.8 L139.2 279.5 L142.2 282.5 L144.2 283.5 L147.8 283.8 L149.5 284.5 L150.8 284.2 L151.8 282.8 L151.8 280.0 L153.0 276.2 L157.0 270.2 L161.2 266.0 L163.8 265.8 L166.2 264.5 L166.8 263.5 L167.0 254.2 L172.0 246.5 L174.2 245.2 L173.8 241.0 L174.8 238.8 L174.8 235.0 L175.8 232.8 L175.8 230.0 L178.0 225.2 L180.2 223.0 L186.5 223.0 L194.5 227.0 L196.2 228.5 L198.5 229.0 L200.2 230.0 L201.0 231.2 L201.0 234.5 L199.0 237.2 L198.8 243.5 L197.8 245.5 L194.5 248.8 L192.2 250.2 L191.0 253.0 L191.2 255.5 L193.2 257.5 L197.2 259.5 L203.8 259.8 L204.8 260.2 L206.0 262.0 L206.2 264.5 L208.2 266.5 L211.2 268.5 L213.8 268.8 L218.5 266.5 L219.8 264.8 L219.5 262.2 L214.5 256.2 L211.2 254.8 L208.8 251.8 L208.8 245.2 L210.2 243.8 L212.8 243.8 L218.2 247.5 L221.5 249.0 L223.8 251.2 L230.0 267.0 L230.0 269.8 L227.0 279.0 L226.8 290.0 L225.5 291.0 L222.2 290.8 L217.8 286.5 L214.0 281.8 L213.0 281.8 L212.2 282.5 L212.0 284.8 L211.0 287.2 L212.0 289.2 L213.0 289.8 L216.5 290.0 L221.2 294.5 L226.5 294.8 L227.8 295.8 L228.2 298.5 L231.8 304.2 L232.0 307.5 L231.0 308.8 L226.0 310.5 L225.2 312.2 L227.2 316.5 L228.8 318.2 L229.0 320.8 L230.5 323.5 L233.5 325.0 L241.2 332.5 L242.8 332.8 L244.5 334.0 L245.0 335.0 L245.2 339.5 L247.2 341.5 L250.8 341.8 L254.8 340.2 L255.8 338.8 L256.0 336.8 L257.2 335.8 L260.5 336.0 L262.8 338.2 L263.0 341.5 L259.5 345.5 L258.5 346.0 L255.0 346.0 L252.5 347.8 L249.2 348.0 L248.2 348.8 L248.0 349.5 L249.0 352.0 L249.0 354.8 L250.2 357.5 L252.8 360.2 L253.0 364.5 L251.5 366.0 L249.0 366.0 L246.2 364.2 L245.2 364.2 L245.0 365.0 L246.2 367.5 L251.2 372.0 L253.2 371.8 L253.8 369.2 L254.8 368.0 L258.5 368.0 L263.0 372.2 L265.0 375.0 L264.8 378.0 L263.5 379.0 L261.8 379.2 L261.0 380.5 L261.2 381.2 L268.2 388.5 L269.2 389.0 L271.0 389.0 L273.0 387.8 L275.8 387.8 L278.5 389.0 L284.2 394.5 L287.5 396.0 L289.8 398.2 L290.2 399.5 L296.2 405.5 L299.8 405.8 L304.5 408.0 L309.2 412.5 L312.5 414.0 L314.0 416.0 L314.0 420.8 L313.0 423.0 L313.0 425.8 L314.2 428.5 L319.2 434.5 L324.0 436.8 L329.5 436.8 L330.5 436.2 L332.2 434.0 L334.2 433.0 L339.5 432.8 L341.0 434.0 L341.2 436.0 L342.2 436.2 L342.8 435.2 L342.8 432.2 L344.2 430.5 L346.0 429.8 L353.5 429.8 L354.5 430.2 L358.0 434.2 L361.5 435.0 L365.5 437.0 L368.2 439.5 L372.2 441.5 L374.8 441.8 L383.0 444.8 L385.8 444.8 L388.0 445.8 L390.5 446.0 L392.5 447.0 L399.8 454.2 L400.2 455.5 L404.8 460.2 L405.2 461.5 L413.2 469.5 L426.5 477.0 L435.2 485.5 L436.5 486.0 L440.8 490.2 L441.0 494.8 L441.5 495.5 L443.8 495.8 L446.5 496.8 L448.0 498.2 L448.0 500.5 L447.0 501.8 L443.0 502.0 L440.2 500.5 L439.8 499.5 L439.8 497.0 L439.2 496.2 L435.2 495.8 L428.5 492.2 L426.2 491.8 L423.5 490.2 L421.0 490.0 L418.8 489.0 L408.0 489.0 L405.5 488.2 L404.0 490.0 L403.8 493.0 L403.0 493.8 L399.8 495.0 L395.0 495.0 L392.8 496.0 L384.0 496.0 L379.8 494.0 L377.0 494.0 L376.0 494.5 L375.0 496.0 L375.0 498.8 L376.0 500.2 L377.0 500.8 L379.8 500.8 L382.0 501.8 L384.8 501.8 L387.0 502.8 L391.8 502.8 L400.0 499.8 L403.8 499.8 L406.0 500.8 L412.8 500.8 L413.8 500.2 L414.8 498.8 L415.0 494.8 L416.2 493.8 L418.8 493.8 L425.5 497.0 L427.2 498.5 L431.2 500.5 L435.5 502.0 L441.2 507.5 L445.0 508.8 L446.8 508.8 L450.5 510.0 L453.2 511.5 L455.8 511.8 L461.0 513.8 L471.8 513.8 L472.8 514.2 L477.2 520.5 L480.5 522.0 L483.2 524.5 L487.8 526.2 L491.2 530.5 L496.0 532.8 L502.0 533.0 L503.0 534.2 L503.2 539.5 L507.2 543.5 L514.5 548.0 L518.2 551.5 L521.8 551.8 L525.2 554.8 L530.0 555.0 L531.0 556.2 L531.2 558.5 L534.2 561.5 L537.0 562.8 L541.0 563.0 L544.2 568.5 L547.2 571.5 L555.5 572.0 L557.8 574.2 L560.2 579.5 L568.2 587.5 L569.5 588.0 L572.8 591.2 L575.2 596.5 L577.8 600.2 L579.2 607.5 L583.2 611.5 L591.5 615.0 L594.5 617.5 L595.2 617.5 L596.0 616.8 L595.8 608.0 L596.8 605.2 L595.8 602.8 L595.8 597.0 L596.8 594.8 L596.8 593.0 L595.5 590.2 L593.2 588.8 L590.0 585.5 L589.8 582.0 L598.5 569.5 L601.0 562.2 L603.0 559.2 L609.5 552.5 L612.0 547.2 L614.5 544.5 L618.0 536.2 L621.2 533.0 L625.8 532.8 L627.5 534.0 L628.0 535.0 L628.0 539.8 L627.0 542.0 L627.0 544.8 L628.2 547.5 L631.2 550.5 L632.0 550.8 L636.5 550.5 L643.2 547.0 L646.5 546.5 L648.5 545.5 L652.0 542.8 L655.5 543.0 L661.8 549.2 L665.8 557.2 L666.0 560.8 L668.5 566.5 L671.0 567.8 L675.5 568.0 L679.5 570.0 L685.5 574.8 L689.8 579.2 L691.8 582.2 L695.0 591.0 L695.0 596.8 L698.0 605.0 L698.0 610.8 L696.0 615.0 L695.8 618.5 L694.0 621.0 L694.0 626.8 L691.0 632.0 L691.0 639.8 L692.0 642.0 L692.0 649.8 L689.5 652.8 L688.2 653.2 L686.5 655.0 L686.0 656.5 L687.2 659.5 L688.8 661.2 L691.2 666.5 L693.0 669.0 L692.8 674.5 L689.0 679.0 L689.0 681.8 L690.0 684.0 L690.2 687.5 L695.8 697.2 L696.0 699.8 L697.2 702.5 L699.0 703.8 L700.5 704.0 L703.8 707.2 L705.0 710.0 L705.0 711.8 L706.0 714.0 L706.0 715.8 L707.0 718.0 L707.2 720.5 L708.2 722.5 L710.8 724.2 L713.0 724.2 L718.0 721.8 L721.8 721.8 L725.5 723.0 L728.8 726.2 L729.2 727.5 L732.0 729.8 L737.8 729.8 L740.0 728.8 L742.8 728.8 L745.0 727.8 L750.8 727.8 L753.0 728.8 L755.8 728.8 L765.0 723.8 L771.8 723.8 L774.5 725.0 L776.2 726.5 L779.2 727.5 L783.5 725.5 L786.2 723.0 L788.2 722.0 L793.5 721.5 L797.8 716.2 L803.5 710.5 L805.5 706.5 L806.0 704.2 L809.2 701.0 L814.0 698.8 L820.8 698.8 L823.2 699.5 L829.2 696.0 L832.8 695.8 L835.0 696.8 L837.5 697.0 L841.0 698.8 L844.8 698.8 L849.0 700.8 L853.8 700.8 L856.0 699.8 L861.8 699.8 L863.5 699.0 L866.2 696.8 L872.5 696.8 L873.5 696.2 L874.8 693.8 L874.8 685.0 L875.8 682.8 L876.0 680.2 L877.0 678.5 L880.0 676.8 L887.8 676.8 L890.5 675.2 L891.8 672.8 L891.8 669.0 L892.8 666.5 L891.8 663.8 L891.8 645.0 L896.5 637.5 L896.5 632.2 L892.0 628.2 L890.0 624.5 L884.8 609.8 L884.8 606.0 L883.5 603.2 L881.5 601.2 L877.5 599.2 L875.0 599.0 L871.2 597.8 L865.2 594.8 L859.5 590.2 L858.2 589.8 L856.0 587.5 L853.5 582.2 L848.0 576.5 L844.8 571.8 L845.0 568.8 L845.8 568.0 L849.5 566.5 L850.5 565.5 L852.0 562.2 L856.5 557.5 L857.8 554.8 L857.5 548.2 L856.5 546.2 L851.0 541.5 L849.8 538.8 L849.8 536.0 L850.8 533.8 L850.8 528.0 L852.8 523.8 L852.8 521.0 L850.8 516.8 L851.0 512.2 L855.2 508.0 L862.0 504.8 L864.8 504.8 L867.0 505.8 L872.5 505.5 L875.5 502.5 L877.0 497.2 L881.2 493.0 L882.5 492.5 L886.5 488.5 L889.0 484.2 L892.5 480.5 L894.8 475.8 L894.8 471.0 L894.2 470.0 L889.2 467.8 L886.8 465.5 L883.0 460.5 L880.5 455.2 L874.5 449.2 L862.2 442.8 L856.0 436.5 L855.8 434.0 L853.8 428.8 L853.8 424.0 L852.8 421.8 L852.5 419.2 L848.0 414.5 L846.0 410.5 L845.8 406.0 L843.8 401.8 L843.8 397.0 L844.8 394.8 L844.8 393.0 L845.8 390.8 L845.8 388.0 L846.8 385.8 L847.0 380.2 L850.2 377.0 L852.8 376.8 L855.5 375.5 L859.2 372.0 L861.5 371.5 L863.5 369.5 L863.8 362.0 L866.0 356.2 L870.5 351.5 L870.8 350.8 L870.5 345.2 L868.5 343.2 L862.2 340.8 L858.0 336.5 L856.0 332.5 L855.8 330.0 L854.8 327.8 L854.8 322.0 L856.0 320.2 L858.5 319.5 L860.5 317.5 L862.2 314.2 L863.2 313.8 L866.8 313.8 L870.2 315.5 L872.8 315.8 L875.5 314.2 L876.5 312.2 L876.2 310.8 L875.5 309.2 L873.5 307.2 L870.8 306.0 L865.0 305.0 L862.2 303.8 L853.5 295.2 L850.5 294.2 L848.2 295.2 L845.5 297.8 L842.2 299.2 L839.2 302.2 L837.8 305.5 L836.2 307.2 L832.8 314.5 L830.8 317.5 L828.5 319.8 L824.0 320.0 L822.0 318.5 L818.0 312.5 L815.5 306.2 L811.5 302.2 L804.8 299.0 L800.0 299.0 L793.8 301.0 L791.0 301.0 L785.2 298.8 L783.0 296.5 L781.5 292.2 L778.5 289.2 L769.0 289.0 L766.2 287.8 L762.0 283.5 L761.8 280.2 L762.2 279.2 L765.0 277.8 L772.5 277.5 L774.5 276.2 L775.5 274.2 L775.2 272.8 L774.2 271.2 L764.2 266.8 L762.8 264.8 L762.8 262.0 L763.2 261.0 L765.5 259.2 L767.5 256.5 L769.0 252.2 L772.0 248.0 L772.0 246.2 L771.5 245.2 L767.5 241.2 L763.5 239.2 L759.8 238.0 L758.0 238.0 L755.8 237.0 L753.0 237.0 L750.2 235.8 L744.5 229.2 L738.2 228.8 L736.5 227.2 L731.2 224.8 L719.0 212.5 L718.5 211.2 L714.2 207.8 L713.8 206.8 L713.8 203.0 L714.8 200.2 L711.8 193.8 L711.8 190.0 L713.8 184.8 L713.8 177.0 L713.2 176.0 L712.2 175.2 L709.8 176.0 L706.2 175.8 L704.0 173.5 L700.5 165.2 L698.0 162.5 L696.5 159.2 L693.5 157.2 L691.0 157.0 L688.2 155.8 L683.5 151.2 L680.2 149.8 L678.0 147.5 L674.5 139.2 L671.0 135.5 L670.5 134.2 L666.5 130.2 L663.8 129.0 L661.0 129.0 L658.8 128.0 L651.0 128.0 L648.8 127.0 L640.0 127.0 L635.8 129.0 L629.0 129.0 L620.8 125.0 L619.0 125.0 L616.8 126.0 L613.0 126.0 L610.2 127.2 L608.2 129.2 L606.8 133.5 L602.5 137.8 L596.5 141.8 L593.2 142.2 L587.5 147.8 L580.0 148.0 L576.5 145.2 L573.5 144.2 L567.5 150.8 L566.2 151.2 L563.5 153.8 L561.0 154.0 L558.8 155.0 L556.0 155.0 L549.8 158.0 L544.0 158.0 L541.8 157.0 L539.2 157.2 L537.2 158.5 L532.8 165.5 L528.5 169.8 L522.2 172.2 L518.8 175.0 L509.0 175.0 L500.8 171.0 L495.0 171.0 L492.8 172.0 L487.0 172.0 L484.8 171.0 L481.0 171.0 L478.8 170.0 L471.0 170.0 L466.5 167.2 L458.2 164.8 L456.5 163.8 L455.0 161.5 L453.5 157.2 L449.5 153.2 L443.8 151.0 L433.0 151.0 L429.2 149.8 L426.0 146.5 L423.0 140.5 L422.8 138.0 L421.5 135.2 L418.5 132.2 L416.5 131.2 L412.0 131.0 L407.2 128.8 L405.0 126.5 L404.5 125.2 L398.0 118.5 L395.5 114.2 L393.0 111.5 L391.0 107.5 L390.5 104.2 L388.5 101.2 L385.8 100.0 L384.0 100.0 L380.2 98.8 L376.0 94.5 L375.5 93.2 L372.5 90.2 L369.8 89.0 L366.2 88.8 L362.2 86.8 L360.0 84.5 L359.5 80.2 L352.0 71.5 L351.5 64.2 L345.0 57.5 L344.0 55.5 L343.8 52.0 L345.2 49.0 L345.5 47.5 L344.5 45.2 L343.5 44.2 L340.8 43.0 L327.0 43.0 L321.5 45.8 L319.2 46.2 L317.0 49.0 L317.0 59.5 L315.5 61.0 L311.0 61.0 L308.8 60.0 L303.0 60.0 L298.8 62.0 L295.0 62.0 L292.5 61.0 L291.2 61.2 L289.2 62.2 L286.5 64.8 L284.0 65.0 L281.2 66.2 L279.8 68.5 L276.8 71.0 L273.0 71.0 L268.8 69.0 L240.0 69.0 L237.2 70.2 L235.5 71.8 L230.2 72.2 L227.5 73.8 L225.2 74.2 L222.2 77.2 L221.8 79.5 L219.8 83.5 L216.5 86.8 L213.2 87.2 L209.5 90.8 L203.2 94.2 L201.8 96.5 L199.8 98.0 L197.0 98.0 L193.5 96.2 L191.0 96.0 L186.8 94.0 L169.0 94.0 L163.2 91.8 L160.5 89.2 L157.8 88.0 L152.0 88.0 L144.8 85.0 L134.0 85.0 L131.5 84.2 L129.2 86.2 L127.8 90.5 L125.5 92.8 L123.0 93.0 L120.2 94.2 L113.5 100.8 L108.2 103.2 Z"
+              />
+            </clipPath>
+          </defs>
+          <path
+            id="yuOut"
+            d="M437.5 517.5 L438.8 518.8 L441.0 519.8 L444.0 519.8 L445.5 520.5 L447.0 520.5 L448.8 521.5 L450.0 521.2 L449.5 520.5 L447.8 520.2 L441.8 517.0 L438.8 517.0 Z M387.2 518.5 L387.5 519.8 L390.0 521.8 L393.5 521.5 L395.0 520.0 L395.0 518.8 L392.8 517.0 L389.0 517.0 Z M430.5 516.0 L430.5 517.2 L431.2 517.8 L435.0 517.8 L436.2 517.2 L433.8 515.0 L432.0 515.0 Z M325.0 486.2 L326.2 489.5 L327.0 490.2 L328.2 490.5 L336.5 487.5 L337.8 485.2 L337.2 484.0 L335.8 483.0 L332.8 482.0 L329.0 482.0 L326.2 483.5 Z M355.0 470.5 L355.5 471.8 L357.0 472.8 L369.0 476.8 L371.8 476.8 L374.0 477.8 L398.5 477.8 L399.5 477.0 L399.5 475.8 L398.5 475.0 L394.0 475.0 L391.8 474.0 L379.2 473.8 L373.5 468.2 L370.8 467.0 L368.0 467.0 L365.8 468.0 L358.0 468.0 L355.5 469.2 Z M355.0 454.2 L355.8 456.5 L357.2 458.0 L362.2 460.5 L364.8 460.8 L367.0 461.8 L385.8 461.8 L388.5 460.5 L390.2 458.8 L390.8 457.5 L390.2 456.0 L388.5 454.2 L382.5 451.2 L380.0 451.0 L377.8 450.0 L373.0 450.0 L370.8 449.0 L360.0 449.0 L357.5 448.2 L356.0 450.0 L356.0 451.8 Z M338.2 446.8 L338.5 448.5 L346.2 452.5 L347.5 452.8 L349.0 451.8 L349.0 450.8 L344.5 447.2 L340.8 446.0 L339.2 446.0 Z M240.8 377.5 L240.8 379.5 L244.2 385.5 L246.2 387.5 L249.8 389.2 L251.2 389.2 L251.2 387.0 L241.8 377.5 Z M226.5 361.8 L226.5 362.8 L230.0 366.2 L232.2 367.2 L234.5 370.5 L235.8 371.0 L236.5 370.5 L236.5 369.5 L235.8 368.5 L233.5 367.5 L227.8 361.5 Z M180.2 243.8 L176.5 245.5 L177.0 248.8 L178.2 251.5 L181.8 256.2 L183.8 260.2 L184.2 262.5 L186.0 266.0 L186.0 270.5 L184.5 272.0 L180.2 272.0 L179.0 273.5 L181.0 279.0 L181.2 281.5 L182.8 283.2 L184.0 286.0 L184.2 289.5 L186.0 292.0 L186.0 296.5 L185.0 297.8 L183.0 298.5 L182.0 300.5 L185.0 307.0 L185.0 310.5 L185.8 311.5 L187.0 311.5 L187.8 310.5 L187.8 307.2 L188.8 306.0 L192.8 305.8 L194.8 306.5 L195.8 305.8 L196.2 304.5 L195.5 301.2 L192.8 295.8 L192.8 290.0 L191.8 287.8 L191.8 282.0 L190.8 279.8 L190.8 275.0 L191.8 272.8 L191.8 271.0 L192.8 268.2 L192.2 267.0 L187.0 261.5 L186.0 259.5 L185.5 257.2 L183.8 253.8 L183.8 246.0 L183.2 245.0 L182.0 243.8 Z M106.2 105.2 L103.0 111.0 L103.0 115.8 L104.2 118.2 L107.0 119.8 L112.5 120.0 L118.2 123.5 L121.5 123.8 L123.0 125.2 L122.8 129.5 L117.5 134.8 L116.2 135.2 L113.2 138.2 L111.0 143.0 L111.0 145.8 L112.2 147.5 L115.0 148.8 L120.5 148.8 L122.0 150.2 L122.0 153.8 L119.0 161.0 L119.2 166.5 L122.2 169.5 L124.8 169.8 L127.5 171.0 L130.2 173.5 L133.5 175.0 L137.8 179.2 L143.0 188.0 L142.8 192.5 L140.5 194.8 L137.0 195.0 L134.5 194.2 L132.2 196.2 L130.8 198.5 L126.8 200.0 L122.0 200.0 L120.5 201.0 L119.0 203.8 L115.2 204.2 L113.2 206.5 L114.0 209.0 L114.0 212.8 L117.0 220.0 L117.0 222.8 L120.0 228.0 L120.0 241.8 L123.0 248.0 L123.2 252.5 L124.2 254.5 L129.8 260.2 L130.2 261.5 L133.8 265.2 L135.8 268.2 L137.0 271.0 L138.0 276.8 L139.2 279.5 L142.2 282.5 L144.2 283.5 L147.8 283.8 L149.5 284.5 L150.8 284.2 L151.8 282.8 L151.8 280.0 L153.0 276.2 L157.0 270.2 L161.2 266.0 L163.8 265.8 L166.2 264.5 L166.8 263.5 L167.0 254.2 L172.0 246.5 L174.2 245.2 L173.8 241.0 L174.8 238.8 L174.8 235.0 L175.8 232.8 L175.8 230.0 L178.0 225.2 L180.2 223.0 L186.5 223.0 L194.5 227.0 L196.2 228.5 L198.5 229.0 L200.2 230.0 L201.0 231.2 L201.0 234.5 L199.0 237.2 L198.8 243.5 L197.8 245.5 L194.5 248.8 L192.2 250.2 L191.0 253.0 L191.2 255.5 L193.2 257.5 L197.2 259.5 L203.8 259.8 L204.8 260.2 L206.0 262.0 L206.2 264.5 L208.2 266.5 L211.2 268.5 L213.8 268.8 L218.5 266.5 L219.8 264.8 L219.5 262.2 L214.5 256.2 L211.2 254.8 L208.8 251.8 L208.8 245.2 L210.2 243.8 L212.8 243.8 L218.2 247.5 L221.5 249.0 L223.8 251.2 L230.0 267.0 L230.0 269.8 L227.0 279.0 L226.8 290.0 L225.5 291.0 L222.2 290.8 L217.8 286.5 L214.0 281.8 L213.0 281.8 L212.2 282.5 L212.0 284.8 L211.0 287.2 L212.0 289.2 L213.0 289.8 L216.5 290.0 L221.2 294.5 L226.5 294.8 L227.8 295.8 L228.2 298.5 L231.8 304.2 L232.0 307.5 L231.0 308.8 L226.0 310.5 L225.2 312.2 L227.2 316.5 L228.8 318.2 L229.0 320.8 L230.5 323.5 L233.5 325.0 L241.2 332.5 L242.8 332.8 L244.5 334.0 L245.0 335.0 L245.2 339.5 L247.2 341.5 L250.8 341.8 L254.8 340.2 L255.8 338.8 L256.0 336.8 L257.2 335.8 L260.5 336.0 L262.8 338.2 L263.0 341.5 L259.5 345.5 L258.5 346.0 L255.0 346.0 L252.5 347.8 L249.2 348.0 L248.2 348.8 L248.0 349.5 L249.0 352.0 L249.0 354.8 L250.2 357.5 L252.8 360.2 L253.0 364.5 L251.5 366.0 L249.0 366.0 L246.2 364.2 L245.2 364.2 L245.0 365.0 L246.2 367.5 L251.2 372.0 L253.2 371.8 L253.8 369.2 L254.8 368.0 L258.5 368.0 L263.0 372.2 L265.0 375.0 L264.8 378.0 L263.5 379.0 L261.8 379.2 L261.0 380.5 L261.2 381.2 L268.2 388.5 L269.2 389.0 L271.0 389.0 L273.0 387.8 L275.8 387.8 L278.5 389.0 L284.2 394.5 L287.5 396.0 L289.8 398.2 L290.2 399.5 L296.2 405.5 L299.8 405.8 L304.5 408.0 L309.2 412.5 L312.5 414.0 L314.0 416.0 L314.0 420.8 L313.0 423.0 L313.0 425.8 L314.2 428.5 L319.2 434.5 L324.0 436.8 L329.5 436.8 L330.5 436.2 L332.2 434.0 L334.2 433.0 L339.5 432.8 L341.0 434.0 L341.2 436.0 L342.2 436.2 L342.8 435.2 L342.8 432.2 L344.2 430.5 L346.0 429.8 L353.5 429.8 L354.5 430.2 L358.0 434.2 L361.5 435.0 L365.5 437.0 L368.2 439.5 L372.2 441.5 L374.8 441.8 L383.0 444.8 L385.8 444.8 L388.0 445.8 L390.5 446.0 L392.5 447.0 L399.8 454.2 L400.2 455.5 L404.8 460.2 L405.2 461.5 L413.2 469.5 L426.5 477.0 L435.2 485.5 L436.5 486.0 L440.8 490.2 L441.0 494.8 L441.5 495.5 L443.8 495.8 L446.5 496.8 L448.0 498.2 L448.0 500.5 L447.0 501.8 L443.0 502.0 L440.2 500.5 L439.8 499.5 L439.8 497.0 L439.2 496.2 L435.2 495.8 L428.5 492.2 L426.2 491.8 L423.5 490.2 L421.0 490.0 L418.8 489.0 L408.0 489.0 L405.5 488.2 L404.0 490.0 L403.8 493.0 L403.0 493.8 L399.8 495.0 L395.0 495.0 L392.8 496.0 L384.0 496.0 L379.8 494.0 L377.0 494.0 L376.0 494.5 L375.0 496.0 L375.0 498.8 L376.0 500.2 L377.0 500.8 L379.8 500.8 L382.0 501.8 L384.8 501.8 L387.0 502.8 L391.8 502.8 L400.0 499.8 L403.8 499.8 L406.0 500.8 L412.8 500.8 L413.8 500.2 L414.8 498.8 L415.0 494.8 L416.2 493.8 L418.8 493.8 L425.5 497.0 L427.2 498.5 L431.2 500.5 L435.5 502.0 L441.2 507.5 L445.0 508.8 L446.8 508.8 L450.5 510.0 L453.2 511.5 L455.8 511.8 L461.0 513.8 L471.8 513.8 L472.8 514.2 L477.2 520.5 L480.5 522.0 L483.2 524.5 L487.8 526.2 L491.2 530.5 L496.0 532.8 L502.0 533.0 L503.0 534.2 L503.2 539.5 L507.2 543.5 L514.5 548.0 L518.2 551.5 L521.8 551.8 L525.2 554.8 L530.0 555.0 L531.0 556.2 L531.2 558.5 L534.2 561.5 L537.0 562.8 L541.0 563.0 L544.2 568.5 L547.2 571.5 L555.5 572.0 L557.8 574.2 L560.2 579.5 L568.2 587.5 L569.5 588.0 L572.8 591.2 L575.2 596.5 L577.8 600.2 L579.2 607.5 L583.2 611.5 L591.5 615.0 L594.5 617.5 L595.2 617.5 L596.0 616.8 L595.8 608.0 L596.8 605.2 L595.8 602.8 L595.8 597.0 L596.8 594.8 L596.8 593.0 L595.5 590.2 L593.2 588.8 L590.0 585.5 L589.8 582.0 L598.5 569.5 L601.0 562.2 L603.0 559.2 L609.5 552.5 L612.0 547.2 L614.5 544.5 L618.0 536.2 L621.2 533.0 L625.8 532.8 L627.5 534.0 L628.0 535.0 L628.0 539.8 L627.0 542.0 L627.0 544.8 L628.2 547.5 L631.2 550.5 L632.0 550.8 L636.5 550.5 L643.2 547.0 L646.5 546.5 L648.5 545.5 L652.0 542.8 L655.5 543.0 L661.8 549.2 L665.8 557.2 L666.0 560.8 L668.5 566.5 L671.0 567.8 L675.5 568.0 L679.5 570.0 L685.5 574.8 L689.8 579.2 L691.8 582.2 L695.0 591.0 L695.0 596.8 L698.0 605.0 L698.0 610.8 L696.0 615.0 L695.8 618.5 L694.0 621.0 L694.0 626.8 L691.0 632.0 L691.0 639.8 L692.0 642.0 L692.0 649.8 L689.5 652.8 L688.2 653.2 L686.5 655.0 L686.0 656.5 L687.2 659.5 L688.8 661.2 L691.2 666.5 L693.0 669.0 L692.8 674.5 L689.0 679.0 L689.0 681.8 L690.0 684.0 L690.2 687.5 L695.8 697.2 L696.0 699.8 L697.2 702.5 L699.0 703.8 L700.5 704.0 L703.8 707.2 L705.0 710.0 L705.0 711.8 L706.0 714.0 L706.0 715.8 L707.0 718.0 L707.2 720.5 L708.2 722.5 L710.8 724.2 L713.0 724.2 L718.0 721.8 L721.8 721.8 L725.5 723.0 L728.8 726.2 L729.2 727.5 L732.0 729.8 L737.8 729.8 L740.0 728.8 L742.8 728.8 L745.0 727.8 L750.8 727.8 L753.0 728.8 L755.8 728.8 L765.0 723.8 L771.8 723.8 L774.5 725.0 L776.2 726.5 L779.2 727.5 L783.5 725.5 L786.2 723.0 L788.2 722.0 L793.5 721.5 L797.8 716.2 L803.5 710.5 L805.5 706.5 L806.0 704.2 L809.2 701.0 L814.0 698.8 L820.8 698.8 L823.2 699.5 L829.2 696.0 L832.8 695.8 L835.0 696.8 L837.5 697.0 L841.0 698.8 L844.8 698.8 L849.0 700.8 L853.8 700.8 L856.0 699.8 L861.8 699.8 L863.5 699.0 L866.2 696.8 L872.5 696.8 L873.5 696.2 L874.8 693.8 L874.8 685.0 L875.8 682.8 L876.0 680.2 L877.0 678.5 L880.0 676.8 L887.8 676.8 L890.5 675.2 L891.8 672.8 L891.8 669.0 L892.8 666.5 L891.8 663.8 L891.8 645.0 L896.5 637.5 L896.5 632.2 L892.0 628.2 L890.0 624.5 L884.8 609.8 L884.8 606.0 L883.5 603.2 L881.5 601.2 L877.5 599.2 L875.0 599.0 L871.2 597.8 L865.2 594.8 L859.5 590.2 L858.2 589.8 L856.0 587.5 L853.5 582.2 L848.0 576.5 L844.8 571.8 L845.0 568.8 L845.8 568.0 L849.5 566.5 L850.5 565.5 L852.0 562.2 L856.5 557.5 L857.8 554.8 L857.5 548.2 L856.5 546.2 L851.0 541.5 L849.8 538.8 L849.8 536.0 L850.8 533.8 L850.8 528.0 L852.8 523.8 L852.8 521.0 L850.8 516.8 L851.0 512.2 L855.2 508.0 L862.0 504.8 L864.8 504.8 L867.0 505.8 L872.5 505.5 L875.5 502.5 L877.0 497.2 L881.2 493.0 L882.5 492.5 L886.5 488.5 L889.0 484.2 L892.5 480.5 L894.8 475.8 L894.8 471.0 L894.2 470.0 L889.2 467.8 L886.8 465.5 L883.0 460.5 L880.5 455.2 L874.5 449.2 L862.2 442.8 L856.0 436.5 L855.8 434.0 L853.8 428.8 L853.8 424.0 L852.8 421.8 L852.5 419.2 L848.0 414.5 L846.0 410.5 L845.8 406.0 L843.8 401.8 L843.8 397.0 L844.8 394.8 L844.8 393.0 L845.8 390.8 L845.8 388.0 L846.8 385.8 L847.0 380.2 L850.2 377.0 L852.8 376.8 L855.5 375.5 L859.2 372.0 L861.5 371.5 L863.5 369.5 L863.8 362.0 L866.0 356.2 L870.5 351.5 L870.8 350.8 L870.5 345.2 L868.5 343.2 L862.2 340.8 L858.0 336.5 L856.0 332.5 L855.8 330.0 L854.8 327.8 L854.8 322.0 L856.0 320.2 L858.5 319.5 L860.5 317.5 L862.2 314.2 L863.2 313.8 L866.8 313.8 L870.2 315.5 L872.8 315.8 L875.5 314.2 L876.5 312.2 L876.2 310.8 L875.5 309.2 L873.5 307.2 L870.8 306.0 L865.0 305.0 L862.2 303.8 L853.5 295.2 L850.5 294.2 L848.2 295.2 L845.5 297.8 L842.2 299.2 L839.2 302.2 L837.8 305.5 L836.2 307.2 L832.8 314.5 L830.8 317.5 L828.5 319.8 L824.0 320.0 L822.0 318.5 L818.0 312.5 L815.5 306.2 L811.5 302.2 L804.8 299.0 L800.0 299.0 L793.8 301.0 L791.0 301.0 L785.2 298.8 L783.0 296.5 L781.5 292.2 L778.5 289.2 L769.0 289.0 L766.2 287.8 L762.0 283.5 L761.8 280.2 L762.2 279.2 L765.0 277.8 L772.5 277.5 L774.5 276.2 L775.5 274.2 L775.2 272.8 L774.2 271.2 L764.2 266.8 L762.8 264.8 L762.8 262.0 L763.2 261.0 L765.5 259.2 L767.5 256.5 L769.0 252.2 L772.0 248.0 L772.0 246.2 L771.5 245.2 L767.5 241.2 L763.5 239.2 L759.8 238.0 L758.0 238.0 L755.8 237.0 L753.0 237.0 L750.2 235.8 L744.5 229.2 L738.2 228.8 L736.5 227.2 L731.2 224.8 L719.0 212.5 L718.5 211.2 L714.2 207.8 L713.8 206.8 L713.8 203.0 L714.8 200.2 L711.8 193.8 L711.8 190.0 L713.8 184.8 L713.8 177.0 L713.2 176.0 L712.2 175.2 L709.8 176.0 L706.2 175.8 L704.0 173.5 L700.5 165.2 L698.0 162.5 L696.5 159.2 L693.5 157.2 L691.0 157.0 L688.2 155.8 L683.5 151.2 L680.2 149.8 L678.0 147.5 L674.5 139.2 L671.0 135.5 L670.5 134.2 L666.5 130.2 L663.8 129.0 L661.0 129.0 L658.8 128.0 L651.0 128.0 L648.8 127.0 L640.0 127.0 L635.8 129.0 L629.0 129.0 L620.8 125.0 L619.0 125.0 L616.8 126.0 L613.0 126.0 L610.2 127.2 L608.2 129.2 L606.8 133.5 L602.5 137.8 L596.5 141.8 L593.2 142.2 L587.5 147.8 L580.0 148.0 L576.5 145.2 L573.5 144.2 L567.5 150.8 L566.2 151.2 L563.5 153.8 L561.0 154.0 L558.8 155.0 L556.0 155.0 L549.8 158.0 L544.0 158.0 L541.8 157.0 L539.2 157.2 L537.2 158.5 L532.8 165.5 L528.5 169.8 L522.2 172.2 L518.8 175.0 L509.0 175.0 L500.8 171.0 L495.0 171.0 L492.8 172.0 L487.0 172.0 L484.8 171.0 L481.0 171.0 L478.8 170.0 L471.0 170.0 L466.5 167.2 L458.2 164.8 L456.5 163.8 L455.0 161.5 L453.5 157.2 L449.5 153.2 L443.8 151.0 L433.0 151.0 L429.2 149.8 L426.0 146.5 L423.0 140.5 L422.8 138.0 L421.5 135.2 L418.5 132.2 L416.5 131.2 L412.0 131.0 L407.2 128.8 L405.0 126.5 L404.5 125.2 L398.0 118.5 L395.5 114.2 L393.0 111.5 L391.0 107.5 L390.5 104.2 L388.5 101.2 L385.8 100.0 L384.0 100.0 L380.2 98.8 L376.0 94.5 L375.5 93.2 L372.5 90.2 L369.8 89.0 L366.2 88.8 L362.2 86.8 L360.0 84.5 L359.5 80.2 L352.0 71.5 L351.5 64.2 L345.0 57.5 L344.0 55.5 L343.8 52.0 L345.2 49.0 L345.5 47.5 L344.5 45.2 L343.5 44.2 L340.8 43.0 L327.0 43.0 L321.5 45.8 L319.2 46.2 L317.0 49.0 L317.0 59.5 L315.5 61.0 L311.0 61.0 L308.8 60.0 L303.0 60.0 L298.8 62.0 L295.0 62.0 L292.5 61.0 L291.2 61.2 L289.2 62.2 L286.5 64.8 L284.0 65.0 L281.2 66.2 L279.8 68.5 L276.8 71.0 L273.0 71.0 L268.8 69.0 L240.0 69.0 L237.2 70.2 L235.5 71.8 L230.2 72.2 L227.5 73.8 L225.2 74.2 L222.2 77.2 L221.8 79.5 L219.8 83.5 L216.5 86.8 L213.2 87.2 L209.5 90.8 L203.2 94.2 L201.8 96.5 L199.8 98.0 L197.0 98.0 L193.5 96.2 L191.0 96.0 L186.8 94.0 L169.0 94.0 L163.2 91.8 L160.5 89.2 L157.8 88.0 L152.0 88.0 L144.8 85.0 L134.0 85.0 L131.5 84.2 L129.2 86.2 L127.8 90.5 L125.5 92.8 L123.0 93.0 L120.2 94.2 L113.5 100.8 L108.2 103.2 Z"
+          />
+          <g id="yuImgs" clip-path="url(#yuClip)">
+            <image
+              class="yi"
+              href="assets/yu/y1.jpg"
+              x="93"
+              y="33"
+              width="813"
+              height="706"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              class="yi"
+              href="assets/yu/y2.jpg"
+              x="93"
+              y="33"
+              width="813"
+              height="706"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              class="yi"
+              href="assets/yu/y3.jpg"
+              x="93"
+              y="33"
+              width="813"
+              height="706"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              class="yi"
+              href="assets/yu/y4.jpg"
+              x="93"
+              y="33"
+              width="813"
+              height="706"
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </g>
+          <g id="yuPcs">
+            <path
+              class="pc"
+              id="pc_slovenia"
+              d="M344.5 45.2 L343.5 44.2 L340.8 43.0 L326.2 43.2 L321.5 45.8 L319.2 46.2 L317.2 48.2 L317.0 59.5 L316.0 60.8 L311.0 61.0 L308.8 60.0 L303.0 60.0 L298.8 62.0 L295.0 62.0 L292.5 61.0 L291.2 61.2 L289.2 62.2 L286.5 64.8 L284.0 65.0 L281.2 66.2 L279.8 68.5 L276.8 71.0 L273.0 71.0 L268.8 69.0 L240.0 69.0 L237.2 70.2 L235.5 71.8 L230.2 72.2 L227.5 73.8 L225.2 74.2 L222.2 77.2 L221.8 79.5 L219.8 83.5 L216.5 86.8 L213.2 87.2 L209.5 90.8 L203.2 94.2 L201.8 96.5 L199.8 98.0 L197.0 98.0 L193.5 96.2 L191.0 96.0 L186.8 94.0 L169.0 94.0 L163.2 91.8 L160.5 89.2 L158.5 88.2 L152.0 88.0 L144.8 85.0 L134.0 85.0 L132.2 84.2 L131.0 84.5 L129.2 86.2 L127.8 90.5 L125.5 92.8 L123.0 93.0 L120.2 94.2 L113.5 100.8 L108.2 103.2 L106.2 105.2 L103.0 111.0 L103.0 115.8 L104.5 118.5 L107.0 119.8 L112.5 120.0 L118.2 123.5 L121.5 123.8 L122.8 124.8 L122.8 129.5 L117.5 134.8 L116.2 135.2 L113.2 138.2 L111.0 143.0 L111.0 145.8 L112.2 147.5 L114.2 148.5 L120.5 148.8 L121.8 149.8 L122.0 153.8 L119.0 161.0 L119.2 166.5 L122.2 169.5 L124.8 169.8 L127.5 171.0 L130.2 173.5 L133.5 175.0 L137.8 179.2 L143.0 188.0 L142.8 192.5 L140.5 194.8 L137.0 195.0 L134.5 194.2 L132.2 196.2 L131.8 197.5 L129.8 199.0 L126.8 200.0 L122.0 200.0 L121.0 200.5 L120.0 202.0 L120.0 202.8 L121.8 204.5 L121.8 205.2 L122.8 205.5 L124.5 207.2 L134.0 207.2 L139.5 210.2 L140.8 210.5 L141.5 211.2 L144.5 211.2 L146.2 209.5 L147.5 209.2 L149.2 207.5 L149.2 204.5 L152.2 201.5 L154.0 201.2 L156.8 202.5 L158.5 204.2 L159.8 204.5 L162.5 206.2 L164.5 206.2 L167.2 204.5 L169.5 204.2 L171.0 203.2 L174.0 203.2 L177.5 205.2 L180.0 205.2 L181.5 206.2 L182.5 206.2 L183.2 205.5 L186.5 204.2 L189.2 201.5 L190.5 201.2 L191.2 200.5 L191.2 199.5 L192.2 198.5 L192.2 196.5 L193.2 195.5 L193.2 193.5 L194.2 192.5 L194.2 191.5 L196.2 189.5 L196.2 188.5 L199.2 185.5 L203.0 185.2 L204.8 186.5 L204.8 189.5 L205.8 190.5 L205.8 191.5 L210.8 196.5 L210.8 198.5 L213.5 201.2 L216.8 202.5 L219.5 205.2 L220.8 205.5 L222.5 207.2 L223.5 207.2 L224.2 206.5 L225.5 206.2 L226.2 205.5 L226.2 204.5 L228.2 202.5 L232.0 202.2 L235.5 204.2 L237.0 204.2 L238.5 205.2 L241.0 205.2 L243.8 206.5 L247.5 210.2 L248.8 210.5 L249.5 211.2 L252.5 211.2 L253.2 210.5 L255.5 210.2 L257.0 209.2 L259.5 209.2 L260.2 208.5 L263.0 207.2 L260.2 204.5 L260.2 203.5 L258.2 200.5 L258.2 196.5 L257.2 195.5 L257.2 193.5 L258.2 192.5 L258.2 191.5 L262.2 187.5 L263.5 187.2 L264.2 186.5 L263.5 185.8 L260.2 185.5 L256.2 181.5 L256.2 177.5 L258.2 175.5 L259.5 175.2 L262.2 173.5 L264.5 173.2 L268.0 171.2 L269.5 171.2 L274.2 166.5 L276.5 166.2 L278.0 165.2 L288.5 165.2 L290.2 163.5 L290.2 153.5 L291.2 152.5 L291.2 151.5 L290.2 150.5 L290.2 146.5 L291.2 145.5 L291.2 142.5 L291.8 142.0 L289.5 139.8 L288.2 139.5 L285.2 136.5 L285.2 135.5 L284.2 134.5 L284.2 125.5 L285.2 124.5 L285.2 123.5 L290.2 118.5 L297.5 118.2 L298.2 117.5 L299.5 117.2 L303.2 113.5 L308.5 113.2 L313.2 110.5 L315.5 110.2 L316.2 109.5 L318.5 109.2 L319.2 108.5 L320.5 108.2 L321.2 107.5 L321.2 106.5 L322.2 105.5 L322.2 102.5 L325.2 99.5 L326.5 99.2 L327.2 98.5 L333.0 98.2 L336.5 100.2 L337.5 100.2 L339.2 98.5 L338.2 97.5 L338.2 94.5 L337.2 93.5 L337.2 86.5 L338.2 85.5 L338.2 84.5 L340.2 82.5 L341.5 82.2 L347.0 79.2 L352.0 79.2 L357.5 82.2 L359.8 82.2 L359.5 80.2 L352.0 71.5 L351.5 64.2 L345.0 57.5 L344.0 55.5 L343.8 52.0 L345.5 48.2 Z"
+            />
+            <path
+              class="pc"
+              id="pc_croatia"
+              d="M503.0 535.8 L503.2 539.5 L507.2 543.5 L514.5 548.0 L518.2 551.5 L519.5 551.8 L519.2 543.5 L518.5 542.8 L516.2 542.5 L515.5 541.8 L514.2 541.5 L512.5 539.8 L511.2 539.5 L508.5 537.8 L506.2 537.5 L505.5 536.8 Z M437.5 517.5 L438.8 518.8 L441.0 519.8 L444.0 519.8 L445.5 520.5 L447.0 520.5 L448.8 521.5 L450.0 521.2 L449.5 520.5 L447.8 520.2 L441.8 517.0 L438.8 517.0 Z M387.2 518.5 L387.5 519.8 L390.0 521.8 L393.5 521.5 L395.0 520.0 L395.0 518.8 L392.8 517.0 L389.0 517.0 Z M430.5 516.0 L430.5 517.2 L431.2 517.8 L435.0 517.8 L436.2 517.2 L433.8 515.0 L432.0 515.0 Z M473.2 514.8 L477.2 520.5 L480.5 522.0 L483.2 524.5 L487.8 526.2 L491.2 530.5 L495.2 532.5 L497.5 532.8 L496.5 531.8 L495.2 531.5 L492.5 528.8 L491.2 528.5 L489.5 526.8 L488.2 526.5 L486.5 524.8 L485.2 524.5 L483.5 522.8 L482.2 522.5 L475.5 515.8 Z M375.0 496.0 L375.0 498.8 L375.5 499.8 L377.0 500.8 L379.8 500.8 L382.0 501.8 L384.8 501.8 L387.0 502.8 L391.8 502.8 L400.0 499.8 L403.8 499.8 L406.0 500.8 L412.8 500.8 L413.8 500.2 L414.8 498.8 L415.0 494.8 L416.2 493.8 L418.8 493.8 L425.5 497.0 L427.2 498.5 L431.2 500.5 L435.5 502.0 L441.2 507.5 L445.0 508.8 L446.8 508.8 L450.5 510.0 L453.2 511.5 L455.8 511.8 L461.0 513.8 L471.5 513.8 L469.2 511.5 L469.2 510.5 L468.2 509.5 L468.2 505.5 L467.5 504.8 L464.0 504.8 L460.2 502.8 L459.5 503.5 L458.2 503.8 L456.5 505.5 L453.0 505.8 L450.2 504.5 L447.2 501.5 L446.5 502.0 L443.0 502.0 L440.5 500.8 L439.8 499.5 L439.8 497.0 L439.2 496.2 L435.2 495.8 L428.5 492.2 L426.2 491.8 L423.5 490.2 L421.0 490.0 L418.8 489.0 L408.0 489.0 L405.5 488.2 L404.0 490.0 L403.8 493.0 L403.0 493.8 L399.8 495.0 L395.0 495.0 L392.8 496.0 L384.0 496.0 L379.8 494.0 L377.0 494.0 L376.0 494.5 Z M325.0 486.2 L326.2 489.5 L327.0 490.2 L328.2 490.5 L336.5 487.5 L337.8 485.2 L337.2 484.0 L335.8 483.0 L332.8 482.0 L329.0 482.0 L326.2 483.5 Z M355.0 470.5 L355.5 471.8 L357.0 472.8 L369.0 476.8 L371.8 476.8 L374.0 477.8 L398.5 477.8 L399.5 477.0 L399.5 475.8 L398.5 475.0 L394.0 475.0 L391.8 474.0 L379.2 473.8 L373.5 468.2 L370.8 467.0 L368.0 467.0 L365.8 468.0 L358.0 468.0 L355.5 469.2 Z M355.0 454.2 L355.8 456.5 L357.2 458.0 L362.2 460.5 L364.8 460.8 L367.0 461.8 L385.8 461.8 L388.5 460.5 L390.2 458.8 L390.8 457.5 L390.2 456.0 L388.5 454.2 L382.5 451.2 L380.0 451.0 L377.8 450.0 L373.0 450.0 L370.8 449.0 L360.0 449.0 L357.5 448.2 L356.0 450.0 L356.0 451.8 Z M338.2 446.8 L338.5 448.5 L346.2 452.5 L347.5 452.8 L349.0 451.8 L349.0 450.8 L344.5 447.2 L340.8 446.0 L339.2 446.0 Z M240.8 377.5 L240.8 379.5 L244.2 385.5 L246.2 387.5 L249.8 389.2 L251.2 389.2 L251.2 387.0 L241.8 377.5 Z M226.5 361.8 L226.5 362.8 L230.0 366.2 L232.2 367.2 L234.5 370.5 L235.8 371.0 L236.5 370.5 L236.5 369.5 L235.8 368.5 L233.5 367.5 L227.8 361.5 Z M180.2 243.8 L176.5 245.5 L177.0 248.8 L178.2 251.5 L181.8 256.2 L183.8 260.2 L184.2 262.5 L186.0 266.0 L186.0 270.5 L184.5 272.0 L180.2 272.0 L179.0 273.5 L181.0 279.0 L181.2 281.5 L182.8 283.2 L184.0 286.0 L184.2 289.5 L186.0 292.0 L186.0 296.5 L185.0 297.8 L183.0 298.5 L182.0 300.5 L185.0 307.0 L185.0 310.5 L185.8 311.5 L187.0 311.5 L187.8 310.5 L187.8 307.2 L188.8 306.0 L192.8 305.8 L194.8 306.5 L195.8 305.8 L196.2 304.5 L195.5 301.2 L192.8 295.8 L192.8 290.0 L191.8 287.8 L191.8 282.0 L190.8 279.8 L190.8 275.0 L191.8 272.8 L191.8 271.0 L192.8 268.2 L192.2 267.0 L187.0 261.5 L186.0 259.5 L185.5 257.2 L183.8 253.8 L183.8 246.0 L183.2 245.0 L182.0 243.8 Z M113.5 206.0 L113.2 207.2 L114.0 209.0 L114.0 212.8 L117.0 220.0 L117.2 223.5 L118.8 225.2 L120.0 228.0 L120.0 241.8 L123.0 248.0 L123.2 252.5 L124.2 254.5 L129.8 260.2 L130.2 261.5 L133.8 265.2 L135.8 268.2 L137.0 271.0 L138.0 276.8 L139.2 279.5 L142.2 282.5 L145.0 283.8 L147.8 283.8 L149.5 284.5 L150.8 284.2 L151.8 282.8 L151.8 280.0 L153.0 276.2 L157.0 270.2 L161.2 266.0 L163.8 265.8 L166.2 264.5 L166.8 263.5 L167.0 254.2 L172.0 246.5 L174.2 245.2 L173.8 241.0 L174.8 238.8 L174.8 235.0 L175.8 232.8 L175.8 230.0 L178.0 225.2 L180.2 223.0 L186.5 223.0 L194.5 227.0 L196.2 228.5 L198.5 229.0 L200.2 230.0 L201.0 231.2 L201.0 234.5 L199.0 237.2 L198.8 243.5 L197.8 245.5 L194.5 248.8 L192.2 250.2 L191.0 253.0 L191.2 255.5 L193.2 257.5 L197.2 259.5 L203.8 259.8 L204.8 260.2 L206.0 262.0 L206.2 264.5 L208.2 266.5 L211.2 268.5 L213.8 268.8 L218.5 266.5 L219.8 264.8 L219.5 262.2 L214.5 256.2 L211.2 254.8 L208.8 251.8 L208.8 245.2 L210.2 243.8 L212.8 243.8 L218.2 247.5 L221.5 249.0 L223.8 251.2 L230.0 267.0 L230.0 269.8 L227.0 279.0 L226.8 290.0 L225.5 291.0 L222.2 290.8 L217.8 286.5 L214.0 281.8 L213.0 281.8 L212.2 282.5 L212.0 284.8 L211.0 287.2 L212.0 289.2 L213.0 289.8 L216.5 290.0 L221.2 294.5 L226.5 294.8 L227.8 295.8 L228.2 298.5 L231.8 304.2 L232.0 307.5 L231.0 308.8 L226.0 310.5 L225.2 312.2 L227.2 316.5 L228.8 318.2 L229.0 320.8 L230.5 323.5 L233.5 325.0 L241.2 332.5 L242.8 332.8 L244.5 334.0 L245.0 335.0 L245.2 339.5 L247.2 341.5 L250.8 341.8 L254.8 340.2 L255.8 338.8 L256.0 336.8 L257.2 335.8 L260.5 336.0 L262.8 338.2 L263.0 341.5 L259.5 345.5 L258.5 346.0 L255.0 346.0 L252.5 347.8 L249.2 348.0 L248.2 348.8 L248.0 349.5 L249.0 352.0 L249.0 354.8 L250.2 357.5 L252.8 360.2 L253.0 364.5 L251.5 366.0 L249.0 366.0 L246.2 364.2 L245.2 364.2 L245.0 365.0 L246.2 367.5 L251.2 372.0 L253.2 371.8 L253.8 369.2 L254.8 368.0 L258.5 368.0 L263.0 372.2 L265.0 375.0 L264.8 378.0 L263.5 379.0 L261.8 379.2 L261.0 380.5 L261.2 381.2 L268.2 388.5 L269.2 389.0 L271.0 389.0 L273.0 387.8 L275.8 387.8 L278.5 389.0 L284.2 394.5 L287.5 396.0 L289.8 398.2 L290.2 399.5 L296.2 405.5 L299.8 405.8 L304.5 408.0 L309.2 412.5 L312.5 414.0 L314.0 416.0 L314.0 420.8 L313.0 423.0 L313.0 425.8 L314.2 428.5 L319.2 434.5 L324.0 436.8 L329.5 436.8 L330.5 436.2 L332.2 434.0 L334.2 433.0 L339.5 432.8 L341.0 434.0 L341.2 436.0 L342.2 436.2 L342.8 435.2 L342.8 432.2 L344.2 430.5 L346.0 429.8 L353.5 429.8 L354.5 430.2 L358.0 434.2 L361.5 435.0 L365.5 437.0 L368.2 439.5 L372.2 441.5 L374.8 441.8 L383.0 444.8 L385.8 444.8 L388.0 445.8 L390.5 446.0 L392.5 447.0 L399.8 454.2 L400.2 455.5 L404.8 460.2 L405.2 461.5 L413.2 469.5 L426.5 477.0 L435.2 485.5 L436.5 486.0 L440.8 490.2 L441.0 494.8 L441.5 495.5 L443.8 495.8 L446.5 496.8 L447.8 498.0 L450.2 496.5 L452.5 496.2 L454.2 494.5 L454.2 492.5 L453.2 491.5 L453.2 490.5 L452.2 489.5 L452.2 488.5 L451.2 487.5 L451.2 486.5 L448.5 483.8 L447.2 483.5 L445.5 481.8 L444.2 481.5 L442.5 479.8 L441.2 479.5 L439.5 477.8 L438.2 477.5 L435.2 474.5 L435.2 473.5 L434.2 472.5 L434.2 471.5 L433.2 470.5 L433.2 469.5 L425.2 461.5 L425.2 460.5 L423.2 457.5 L423.2 455.5 L422.2 454.5 L422.2 447.5 L423.2 446.5 L423.2 442.5 L420.5 439.8 L419.0 439.8 L417.5 438.8 L414.0 438.8 L408.5 435.8 L407.2 435.5 L397.2 425.5 L397.2 424.5 L385.5 412.8 L384.2 412.5 L380.5 408.8 L379.2 408.5 L375.2 404.5 L375.2 403.5 L374.2 402.5 L374.2 399.5 L373.2 398.5 L373.2 397.5 L368.2 392.5 L368.2 391.5 L362.2 385.5 L362.2 384.5 L357.5 379.8 L356.2 379.5 L353.2 376.5 L353.2 375.5 L351.5 373.8 L350.0 373.8 L347.2 372.5 L343.2 368.5 L343.2 367.5 L342.2 366.5 L342.2 364.5 L341.2 363.5 L341.2 362.5 L336.2 357.5 L336.2 356.5 L334.2 353.5 L334.2 351.5 L333.2 350.5 L333.2 341.5 L334.2 340.5 L334.2 339.5 L333.2 338.5 L333.2 337.5 L330.2 334.5 L330.2 329.5 L329.2 328.5 L329.2 326.5 L328.2 325.5 L328.2 323.5 L327.2 322.5 L327.2 320.5 L326.0 319.2 L324.8 319.8 L321.2 319.5 L319.2 317.5 L319.2 312.5 L320.2 311.5 L320.2 309.5 L318.5 307.8 L317.2 307.5 L313.2 303.5 L313.2 302.5 L309.5 298.8 L308.0 298.5 L305.8 299.8 L302.2 299.5 L296.2 293.5 L296.2 292.5 L294.2 289.5 L294.2 285.5 L297.2 282.5 L297.2 281.5 L298.2 280.5 L297.2 279.5 L297.2 278.5 L295.2 275.5 L295.2 269.5 L296.2 268.5 L296.2 267.5 L298.2 264.5 L298.2 263.5 L297.2 262.5 L297.2 256.5 L298.2 255.5 L298.2 253.5 L299.2 252.5 L299.2 242.5 L300.2 241.5 L300.2 240.5 L303.2 237.5 L306.0 236.2 L319.8 236.5 L327.8 244.5 L327.8 245.5 L328.8 246.5 L328.8 247.5 L329.8 248.5 L329.8 249.5 L339.5 259.2 L340.8 259.5 L341.5 260.2 L343.8 260.5 L344.5 261.2 L346.2 259.5 L346.2 257.5 L347.2 256.5 L347.2 255.5 L349.2 252.5 L349.2 250.5 L350.2 249.5 L350.2 248.5 L352.2 246.5 L353.5 246.2 L354.2 245.5 L354.2 244.5 L355.2 243.5 L355.2 242.5 L356.2 241.5 L356.2 240.5 L359.2 237.5 L362.0 236.2 L371.0 236.2 L372.5 237.2 L374.8 237.5 L375.5 238.2 L378.0 238.2 L379.5 239.2 L381.0 239.2 L382.5 240.2 L383.5 240.2 L385.2 239.2 L385.2 238.5 L388.2 235.5 L388.2 234.5 L392.2 230.5 L393.0 230.2 L396.8 230.5 L398.5 232.2 L403.8 234.5 L406.5 237.2 L407.8 237.5 L411.5 241.2 L412.8 241.5 L415.5 243.2 L419.5 243.2 L424.2 240.5 L426.0 240.2 L429.5 242.2 L430.8 242.5 L432.5 244.2 L433.8 244.5 L434.5 245.2 L436.0 244.2 L438.0 244.2 L440.8 245.5 L442.5 247.2 L447.5 247.2 L448.2 246.5 L449.5 246.2 L452.2 243.5 L453.5 243.2 L454.2 242.5 L459.0 242.2 L461.8 243.5 L464.8 246.5 L464.8 247.5 L470.5 253.2 L472.5 253.2 L473.2 252.5 L476.5 251.2 L483.2 244.5 L484.0 244.2 L486.8 244.5 L487.5 245.2 L488.8 245.5 L490.5 247.2 L491.8 247.5 L493.5 249.2 L494.8 249.5 L495.5 250.2 L496.5 250.2 L499.2 247.5 L499.2 246.5 L502.2 243.5 L505.0 243.2 L507.8 244.5 L509.5 246.2 L510.8 246.5 L511.5 247.2 L517.0 247.2 L519.8 248.5 L525.5 254.2 L526.2 254.5 L530.2 250.5 L534.0 250.2 L536.5 252.2 L540.0 252.2 L542.8 253.5 L543.8 254.5 L543.8 255.5 L544.8 256.5 L544.8 257.5 L546.5 259.2 L547.8 259.5 L551.8 263.5 L551.8 268.2 L550.8 269.2 L550.8 270.2 L550.2 270.8 L550.8 272.5 L553.5 275.2 L554.8 275.5 L557.5 277.2 L565.5 277.2 L565.2 273.5 L567.2 271.5 L572.5 271.2 L575.2 268.5 L573.2 266.5 L573.2 265.5 L572.2 264.5 L572.2 262.5 L573.2 261.5 L573.2 259.5 L572.2 258.5 L572.2 253.5 L570.2 250.5 L570.2 246.5 L571.2 245.5 L574.5 245.2 L576.2 243.5 L576.2 241.5 L578.0 240.2 L581.0 240.2 L584.5 242.2 L596.5 242.2 L598.2 240.5 L598.2 238.5 L595.5 235.8 L594.2 235.5 L593.5 234.8 L591.0 234.8 L589.5 233.8 L587.2 233.5 L586.5 232.8 L584.0 232.8 L582.5 231.8 L580.0 231.8 L577.2 230.5 L574.2 227.5 L574.2 226.5 L572.2 224.5 L572.2 223.8 L570.5 222.8 L568.2 222.5 L565.2 220.5 L565.2 215.5 L567.2 213.5 L567.2 212.5 L565.2 209.5 L565.2 206.5 L567.2 204.5 L571.5 204.2 L572.8 203.0 L571.5 201.8 L570.2 201.5 L567.8 199.5 L566.2 199.8 L564.8 200.8 L560.2 200.5 L558.2 198.5 L558.2 197.5 L557.2 196.5 L557.2 192.5 L558.2 191.5 L558.2 190.5 L559.2 189.5 L559.2 188.5 L561.2 186.5 L561.2 185.5 L561.8 185.0 L561.2 184.5 L561.2 183.5 L558.2 180.5 L558.2 179.5 L557.2 178.5 L557.2 175.5 L556.2 174.5 L556.2 173.5 L555.2 172.5 L555.2 171.5 L553.2 169.5 L553.2 164.5 L554.2 163.5 L554.2 162.5 L556.2 160.5 L556.2 155.0 L549.8 158.0 L544.0 158.0 L541.8 157.0 L540.0 157.0 L537.2 158.5 L532.8 165.5 L528.5 169.8 L522.2 172.2 L518.8 175.0 L509.0 175.0 L500.8 171.0 L495.0 171.0 L492.8 172.0 L487.0 172.0 L484.8 171.0 L481.0 171.0 L478.8 170.0 L470.2 169.8 L466.5 167.2 L458.2 164.8 L456.5 163.8 L455.0 161.5 L453.5 157.2 L449.5 153.2 L443.8 151.0 L433.0 151.0 L429.2 149.8 L426.0 146.5 L423.0 140.5 L422.8 138.0 L421.5 135.2 L418.5 132.2 L416.5 131.2 L412.0 131.0 L407.2 128.8 L405.0 126.5 L404.5 125.2 L398.0 118.5 L395.5 114.2 L393.0 111.5 L391.0 107.5 L390.5 104.2 L388.5 101.2 L385.8 100.0 L384.0 100.0 L380.2 98.8 L376.0 94.5 L375.5 93.2 L372.5 90.2 L370.5 89.2 L366.2 88.8 L362.2 86.8 L360.8 85.2 L359.8 85.8 L356.0 85.8 L350.5 82.8 L348.2 82.8 L347.5 83.5 L346.2 83.8 L341.8 86.2 L341.8 87.2 L340.8 88.2 L340.8 91.5 L341.8 92.5 L341.8 95.5 L342.8 96.5 L342.8 100.2 L339.5 103.5 L335.0 103.8 L331.5 101.8 L329.2 101.8 L328.5 102.5 L327.2 102.8 L325.8 104.2 L325.8 107.2 L324.8 108.2 L324.8 109.2 L322.5 111.5 L319.8 112.8 L318.2 112.8 L316.8 113.8 L315.2 113.8 L309.8 116.8 L305.2 116.8 L301.5 120.5 L300.2 120.8 L299.5 121.5 L292.2 121.8 L288.8 125.2 L288.8 126.2 L287.8 127.2 L287.8 132.5 L288.8 133.5 L288.8 134.5 L290.5 136.2 L291.8 136.5 L295.8 140.5 L295.8 143.2 L294.8 144.2 L294.8 147.2 L293.8 148.2 L294.8 149.5 L294.8 154.2 L293.8 155.2 L293.8 165.2 L290.5 168.5 L289.8 168.8 L279.2 168.8 L278.5 169.5 L276.2 169.8 L271.5 174.5 L269.2 174.8 L265.8 176.8 L264.2 176.8 L259.8 179.2 L262.5 182.2 L265.8 182.5 L267.8 184.5 L267.8 188.2 L265.5 190.5 L264.2 190.8 L261.8 193.2 L261.8 198.5 L262.8 199.5 L262.8 200.5 L263.8 201.5 L263.8 202.5 L266.8 205.5 L266.8 209.2 L265.5 210.5 L264.2 210.8 L261.5 212.5 L258.2 212.8 L257.5 213.5 L255.2 213.8 L253.8 214.8 L248.0 214.8 L245.2 213.5 L241.5 209.8 L240.2 209.5 L239.5 208.8 L237.0 208.8 L235.5 207.8 L233.2 207.5 L230.5 205.8 L229.8 206.2 L229.8 207.2 L227.5 209.5 L226.2 209.8 L225.5 210.5 L220.2 210.5 L218.5 208.8 L217.2 208.5 L214.5 205.8 L211.2 204.5 L207.2 200.5 L207.2 198.5 L202.2 193.5 L202.2 192.5 L201.2 191.5 L201.2 188.8 L199.8 190.2 L199.8 191.2 L197.8 193.2 L197.8 194.2 L196.8 195.2 L196.8 197.2 L195.8 198.2 L195.8 200.2 L194.8 201.2 L194.8 202.2 L192.5 204.5 L191.2 204.8 L188.5 207.5 L187.2 207.8 L183.8 209.8 L180.0 209.8 L178.5 208.8 L176.0 208.8 L172.5 206.8 L170.8 207.8 L169.2 207.8 L165.8 209.8 L161.0 209.8 L157.5 207.8 L156.2 207.5 L153.8 205.5 L153.8 207.2 L152.8 208.2 L152.8 209.2 L149.5 212.5 L148.2 212.8 L145.8 214.8 L140.0 214.8 L134.5 211.8 L133.2 211.5 L132.5 210.8 L122.2 210.5 L120.5 208.8 L119.2 208.5 L118.2 207.5 L118.2 206.5 L117.2 205.5 L117.0 204.0 L115.2 204.2 Z"
+            />
+            <path
+              class="pc"
+              id="pc_yugoslavia"
+              d="M303.8 242.2 L303.8 243.2 L302.8 244.2 L302.8 254.2 L301.8 255.2 L301.8 257.2 L300.8 258.2 L300.8 260.5 L301.8 261.5 L301.8 266.2 L300.8 267.2 L300.8 268.2 L298.8 271.2 L298.8 273.5 L299.8 274.5 L299.8 275.5 L301.8 278.5 L301.8 282.2 L300.8 283.2 L300.8 284.2 L297.8 287.5 L298.8 288.5 L298.8 289.5 L299.8 290.5 L299.8 291.5 L304.5 296.2 L308.0 294.2 L309.0 294.2 L311.8 295.5 L316.8 300.5 L316.8 301.5 L319.5 304.2 L320.8 304.5 L323.8 307.5 L323.8 313.2 L322.8 314.2 L322.8 315.5 L323.5 316.2 L325.0 315.2 L327.8 315.5 L330.8 318.5 L330.8 320.5 L331.8 321.5 L331.8 323.5 L332.8 324.5 L332.8 326.5 L333.8 327.5 L333.8 332.5 L336.8 335.5 L336.8 336.5 L337.8 337.5 L337.8 342.2 L336.8 343.2 L336.8 348.5 L337.8 349.5 L337.8 351.5 L338.8 352.5 L338.8 353.5 L339.8 354.5 L339.8 355.5 L344.8 360.5 L344.8 361.5 L345.8 362.5 L345.8 364.5 L346.8 365.5 L346.8 366.5 L349.5 369.2 L350.8 369.5 L351.5 370.2 L353.8 370.5 L356.8 373.5 L356.8 374.5 L358.5 376.2 L359.8 376.5 L365.8 382.5 L365.8 383.5 L371.8 389.5 L371.8 390.5 L376.8 395.5 L376.8 396.5 L377.8 397.5 L377.8 400.5 L378.8 401.5 L378.8 402.5 L381.5 405.2 L382.8 405.5 L386.5 409.2 L387.8 409.5 L400.8 422.5 L400.8 423.5 L409.5 432.2 L410.8 432.5 L415.5 435.2 L419.0 435.2 L420.5 436.2 L422.8 436.5 L426.8 440.5 L426.8 448.2 L425.8 449.2 L425.8 452.5 L426.8 453.5 L426.8 455.5 L427.8 456.5 L427.8 457.5 L428.8 458.5 L428.8 459.5 L436.8 467.5 L436.8 468.5 L437.8 469.5 L437.8 470.5 L438.8 471.5 L438.8 472.5 L440.5 474.2 L441.8 474.5 L443.5 476.2 L444.8 476.5 L446.5 478.2 L447.8 478.5 L449.5 480.2 L450.8 480.5 L454.8 484.5 L454.8 485.5 L455.8 486.5 L455.8 487.5 L457.8 490.5 L457.8 496.2 L454.5 499.5 L452.2 499.8 L451.8 500.5 L454.5 502.2 L456.2 500.5 L457.5 500.2 L458.2 499.5 L462.0 499.2 L465.5 501.2 L469.8 501.5 L471.8 503.5 L471.8 507.5 L472.8 508.5 L472.8 509.5 L474.5 511.2 L477.8 512.5 L484.5 519.2 L485.8 519.5 L487.5 521.2 L488.8 521.5 L490.5 523.2 L491.8 523.5 L493.5 525.2 L494.8 525.5 L497.5 528.2 L498.8 528.5 L500.5 530.2 L501.8 530.5 L502.8 531.5 L502.8 532.2 L505.0 532.2 L508.5 534.2 L510.8 534.5 L511.5 535.2 L514.8 536.5 L516.5 538.2 L517.8 538.5 L518.5 539.2 L520.8 539.5 L522.8 541.5 L522.8 549.5 L523.8 550.5 L523.8 552.2 L523.2 552.8 L524.2 554.2 L525.2 554.8 L530.0 555.0 L531.0 556.2 L531.2 558.5 L534.2 561.5 L537.0 562.8 L541.0 563.0 L544.2 568.5 L547.2 571.5 L555.5 572.0 L557.8 574.2 L560.2 579.5 L568.2 587.5 L569.5 588.0 L572.8 591.2 L575.2 596.5 L577.8 600.2 L579.2 607.5 L583.2 611.5 L591.5 615.0 L594.5 617.5 L595.2 617.5 L596.0 616.8 L595.8 608.0 L596.8 605.2 L595.8 602.8 L595.8 597.0 L596.8 594.8 L596.8 593.0 L595.5 590.2 L593.2 588.8 L590.0 585.5 L589.8 582.0 L598.5 569.5 L601.0 562.2 L603.0 559.2 L609.5 552.5 L612.0 547.2 L614.5 544.5 L618.0 536.2 L621.2 533.0 L625.8 532.8 L627.5 534.0 L628.0 535.0 L628.0 539.8 L627.0 542.0 L627.0 544.8 L628.2 547.5 L631.2 550.5 L636.5 550.5 L643.2 547.0 L646.5 546.5 L648.5 545.5 L652.0 542.8 L655.5 543.0 L661.8 549.2 L665.8 557.2 L666.0 560.8 L668.5 566.5 L671.0 567.8 L674.8 567.8 L679.5 570.0 L685.5 574.8 L689.8 579.2 L691.8 582.2 L695.0 591.0 L695.0 596.8 L698.0 605.0 L698.0 610.8 L696.2 614.2 L696.0 616.2 L697.5 617.2 L704.0 617.2 L705.5 618.2 L706.5 618.2 L708.2 616.5 L708.2 615.5 L710.2 612.5 L710.2 611.5 L709.2 610.5 L709.2 600.5 L710.2 599.5 L710.2 597.5 L711.2 596.5 L711.2 595.5 L714.2 592.5 L715.5 592.2 L718.2 590.5 L720.5 590.2 L721.2 589.5 L723.5 589.2 L724.2 588.5 L726.5 588.2 L728.0 587.2 L729.5 587.2 L730.2 586.5 L733.5 585.2 L737.2 581.5 L743.8 581.5 L754.0 591.8 L755.2 590.5 L755.2 585.5 L756.2 584.5 L756.2 583.5 L758.2 581.5 L758.2 580.5 L760.2 578.5 L761.5 578.2 L762.2 577.5 L765.5 577.2 L769.0 575.2 L775.5 575.2 L777.0 574.2 L779.0 574.2 L780.5 575.2 L787.5 575.2 L792.2 571.5 L793.5 571.2 L798.2 568.5 L802.5 568.2 L808.0 565.2 L811.8 565.5 L816.5 568.2 L821.5 568.2 L822.2 567.5 L824.5 567.2 L825.2 566.5 L826.5 566.2 L833.2 562.5 L836.0 562.2 L838.8 563.5 L839.8 564.5 L839.8 565.5 L840.5 566.2 L841.8 566.5 L842.5 567.2 L846.8 567.8 L849.5 566.5 L850.5 565.5 L852.0 562.2 L856.5 557.5 L857.8 554.8 L857.5 548.2 L856.5 546.2 L851.0 541.5 L849.8 538.8 L849.8 536.0 L850.8 533.8 L850.8 528.0 L852.8 523.8 L852.8 521.0 L850.8 516.8 L851.0 512.2 L855.2 508.0 L862.0 504.8 L864.8 504.8 L867.0 505.8 L872.5 505.5 L875.5 502.5 L877.0 497.2 L881.2 493.0 L882.5 492.5 L886.5 488.5 L889.0 484.2 L892.5 480.5 L894.8 475.8 L894.8 471.0 L894.2 470.0 L889.2 467.8 L886.8 465.5 L883.0 460.5 L880.5 455.2 L874.5 449.2 L862.2 442.8 L856.0 436.5 L855.8 434.0 L853.8 428.8 L853.8 424.0 L852.8 421.8 L852.5 419.2 L848.0 414.5 L846.0 410.5 L845.8 406.0 L843.8 401.8 L843.8 397.0 L844.8 394.8 L844.8 393.0 L845.8 390.8 L845.8 388.0 L846.8 385.8 L847.0 380.2 L850.2 377.0 L852.8 376.8 L855.5 375.5 L859.2 372.0 L861.5 371.5 L863.5 369.5 L863.8 362.0 L866.0 356.2 L870.5 351.5 L870.8 350.8 L870.5 345.2 L868.5 343.2 L862.2 340.8 L858.0 336.5 L856.0 332.5 L855.8 330.0 L854.8 327.8 L854.8 322.0 L856.0 320.2 L858.5 319.5 L860.5 317.5 L862.2 314.2 L863.2 313.8 L866.8 313.8 L870.2 315.5 L872.8 315.8 L875.5 314.2 L876.5 312.2 L876.2 310.8 L875.5 309.2 L873.5 307.2 L870.8 306.0 L865.0 305.0 L862.2 303.8 L853.5 295.2 L850.5 294.2 L848.2 295.2 L845.5 297.8 L842.2 299.2 L839.2 302.2 L837.8 305.5 L836.2 307.2 L832.8 314.5 L830.8 317.5 L828.5 319.8 L824.0 320.0 L822.0 318.5 L818.0 312.5 L815.5 306.2 L811.5 302.2 L804.8 299.0 L800.0 299.0 L793.8 301.0 L791.0 301.0 L785.2 298.8 L783.0 296.5 L781.5 292.2 L778.5 289.2 L769.0 289.0 L766.2 287.8 L762.0 283.5 L761.8 280.2 L762.2 279.2 L765.0 277.8 L772.5 277.5 L774.5 276.2 L775.5 274.2 L775.2 272.8 L774.2 271.2 L764.2 266.8 L762.8 264.8 L762.8 262.0 L763.2 261.0 L765.5 259.2 L767.5 256.5 L769.0 252.2 L772.0 248.0 L772.0 246.2 L771.5 245.2 L767.5 241.2 L763.5 239.2 L759.8 238.0 L758.0 238.0 L755.8 237.0 L753.0 237.0 L750.2 235.8 L744.5 229.2 L738.2 228.8 L736.5 227.2 L731.2 224.8 L719.0 212.5 L718.5 211.2 L714.2 207.8 L713.8 206.8 L713.8 203.0 L714.8 200.2 L711.8 193.8 L711.8 190.0 L713.8 184.8 L713.8 177.0 L713.2 176.0 L712.2 175.2 L709.8 176.0 L706.2 175.8 L704.0 173.5 L700.5 165.2 L698.0 162.5 L696.5 159.2 L693.5 157.2 L691.0 157.0 L688.2 155.8 L683.5 151.2 L680.2 149.8 L678.0 147.5 L674.5 139.2 L671.0 135.5 L670.5 134.2 L666.5 130.2 L663.8 129.0 L661.0 129.0 L658.8 128.0 L651.0 128.0 L648.8 127.0 L640.0 127.0 L635.8 129.0 L629.0 129.0 L620.8 125.0 L619.0 125.0 L616.8 126.0 L613.0 126.0 L610.2 127.2 L608.2 129.2 L606.8 133.5 L602.5 137.8 L596.5 141.8 L593.2 142.2 L587.5 147.8 L580.0 148.0 L576.5 145.2 L573.5 144.2 L567.5 150.8 L566.2 151.2 L563.5 153.8 L559.8 154.5 L559.8 162.2 L557.8 164.2 L557.8 165.2 L556.8 166.2 L556.8 167.5 L558.8 169.5 L558.8 170.5 L560.8 173.5 L560.8 176.5 L561.8 177.5 L561.8 178.5 L564.8 181.5 L564.8 182.5 L565.8 183.5 L565.8 186.2 L564.8 187.2 L564.8 188.2 L562.8 190.2 L562.8 191.2 L561.8 192.2 L561.8 193.2 L560.8 194.5 L561.8 195.5 L561.8 196.5 L562.5 197.2 L563.5 197.2 L567.0 195.2 L568.8 195.5 L569.5 196.2 L570.8 196.5 L572.5 198.2 L573.8 198.5 L576.8 201.5 L576.8 204.2 L573.5 207.5 L569.2 207.8 L569.8 209.5 L570.8 210.5 L570.8 215.2 L568.8 217.2 L568.8 218.2 L570.5 219.2 L572.0 219.2 L574.8 220.5 L575.8 221.5 L575.8 222.5 L577.8 224.5 L577.8 225.5 L579.5 227.2 L580.8 227.5 L581.5 228.2 L584.0 228.2 L585.5 229.2 L588.0 229.2 L589.5 230.2 L591.8 230.5 L592.5 231.2 L595.8 231.5 L596.5 232.2 L597.8 232.5 L601.8 236.5 L601.8 242.2 L598.5 245.5 L583.0 245.8 L579.8 244.0 L579.8 245.2 L576.5 248.5 L574.0 248.8 L574.8 249.5 L574.8 250.5 L575.8 251.5 L575.8 256.5 L576.8 257.5 L576.8 264.5 L578.8 266.5 L578.8 270.2 L574.5 274.5 L573.2 274.8 L572.5 275.5 L571.0 275.8 L569.2 274.8 L569.8 275.5 L569.8 278.2 L566.8 280.8 L556.0 280.8 L552.5 278.8 L551.2 278.5 L547.2 274.5 L547.2 273.5 L546.2 272.5 L546.2 269.5 L547.2 268.5 L547.2 267.5 L548.2 266.5 L548.2 265.5 L545.5 262.8 L544.2 262.5 L541.2 259.5 L541.2 258.5 L540.2 257.5 L540.2 256.8 L538.5 255.8 L535.0 255.8 L532.2 253.8 L527.5 258.5 L526.0 258.8 L523.2 257.5 L517.5 251.8 L516.2 251.5 L515.5 250.8 L510.0 250.8 L507.2 249.5 L505.5 247.8 L504.0 247.2 L502.8 248.2 L502.8 249.2 L498.5 253.5 L497.8 253.8 L493.2 253.5 L492.5 252.8 L491.2 252.5 L489.5 250.8 L488.2 250.5 L486.5 248.8 L484.8 248.2 L478.5 254.5 L477.2 254.8 L473.8 256.8 L469.0 256.8 L468.2 256.5 L461.2 249.5 L461.2 248.5 L459.5 246.8 L458.2 246.5 L457.5 245.8 L456.2 245.8 L455.5 246.5 L454.2 246.8 L451.5 249.5 L448.8 250.8 L441.0 250.8 L438.5 248.8 L437.0 248.2 L435.8 248.8 L433.0 248.8 L430.2 247.5 L428.5 245.8 L425.8 244.5 L424.2 244.8 L420.8 246.8 L414.0 246.8 L410.5 244.8 L409.2 244.5 L405.5 240.8 L404.2 240.5 L401.5 237.8 L396.2 235.5 L394.2 233.8 L391.8 236.2 L391.8 237.2 L388.8 240.2 L388.8 241.2 L387.5 242.5 L384.8 243.8 L381.0 243.8 L379.5 242.8 L377.2 242.5 L376.5 241.8 L374.0 241.8 L372.5 240.8 L370.2 240.5 L369.5 239.8 L363.2 239.8 L362.5 240.5 L361.2 240.8 L359.8 242.2 L359.8 243.2 L358.8 244.2 L358.8 245.2 L357.8 246.2 L357.8 247.2 L355.5 249.5 L353.8 250.2 L353.8 251.2 L352.8 252.2 L352.8 254.2 L351.8 255.2 L351.8 256.2 L349.8 259.2 L349.8 261.2 L346.5 264.5 L343.0 264.8 L341.5 263.8 L340.0 263.8 L337.2 262.5 L326.2 251.5 L326.2 250.5 L325.2 249.5 L325.2 248.5 L324.2 247.5 L324.2 246.5 L317.5 239.8 L307.2 239.8 L306.5 240.5 L305.2 240.8 Z"
+            />
+            <path
+              class="pc"
+              id="pc_macedonia"
+              d="M883.5 603.2 L881.5 601.2 L877.5 599.2 L875.0 599.0 L871.2 597.8 L865.2 594.8 L859.5 590.2 L858.2 589.8 L856.0 587.5 L853.5 582.2 L848.0 576.5 L847.5 575.2 L845.0 572.5 L844.8 570.8 L840.2 570.5 L839.5 569.8 L838.2 569.5 L836.2 567.5 L836.2 566.8 L835.0 566.2 L833.2 566.8 L826.5 570.5 L824.2 570.8 L822.8 571.8 L815.0 571.8 L809.2 568.8 L804.5 571.5 L800.2 571.8 L799.5 572.5 L794.2 574.8 L792.5 576.5 L791.2 576.8 L788.8 578.8 L779.0 578.8 L778.0 578.2 L776.8 578.8 L770.2 578.8 L767.5 580.5 L764.2 580.8 L761.8 582.2 L761.8 583.2 L759.8 585.2 L759.8 586.2 L758.8 587.2 L758.8 592.2 L755.5 595.5 L754.8 595.8 L752.2 595.5 L741.5 584.8 L739.2 584.8 L735.5 588.5 L734.2 588.8 L731.5 590.5 L729.2 590.8 L728.5 591.5 L726.2 591.8 L725.5 592.5 L723.2 592.8 L721.8 593.8 L720.2 593.8 L719.5 594.5 L716.2 595.8 L714.8 597.2 L714.8 598.2 L713.8 599.2 L713.8 601.2 L712.8 602.2 L712.8 608.5 L713.8 609.5 L713.8 614.2 L712.8 615.2 L712.8 616.2 L711.8 617.2 L711.8 618.2 L708.5 621.5 L704.0 621.8 L702.5 620.8 L701.2 620.8 L700.5 621.5 L699.0 621.8 L697.5 620.8 L696.0 620.8 L694.8 620.0 L694.2 620.2 L694.0 626.8 L691.0 632.0 L691.0 639.8 L692.0 642.0 L692.0 649.8 L689.5 652.8 L688.2 653.2 L686.5 655.0 L686.0 656.2 L687.2 659.5 L688.8 661.2 L691.2 666.5 L693.0 669.0 L692.8 674.5 L689.0 679.0 L689.0 681.8 L690.0 684.0 L690.2 687.5 L695.8 697.2 L696.0 699.8 L697.2 702.5 L699.0 703.8 L700.5 704.0 L703.8 707.2 L705.0 710.0 L705.0 711.8 L706.0 714.0 L707.0 719.8 L708.2 722.5 L709.2 723.5 L712.2 724.5 L718.0 721.8 L721.8 721.8 L725.5 723.0 L728.8 726.2 L729.2 727.5 L732.0 729.8 L737.8 729.8 L740.0 728.8 L742.8 728.8 L745.0 727.8 L750.8 727.8 L753.0 728.8 L755.8 728.8 L765.0 723.8 L771.8 723.8 L774.5 725.0 L776.2 726.5 L779.2 727.5 L783.5 725.5 L786.2 723.0 L788.2 722.0 L793.5 721.5 L797.8 716.2 L803.5 710.5 L805.5 706.5 L806.0 704.2 L809.2 701.0 L814.0 698.8 L820.8 698.8 L823.2 699.5 L829.2 696.0 L832.8 695.8 L835.0 696.8 L837.5 697.0 L841.0 698.8 L844.8 698.8 L849.0 700.8 L853.8 700.8 L856.0 699.8 L861.8 699.8 L863.5 699.0 L866.2 696.8 L872.5 696.8 L873.5 696.2 L874.8 693.8 L874.8 685.0 L875.8 682.8 L876.0 680.2 L877.0 678.5 L880.0 676.8 L888.5 676.5 L890.2 675.5 L891.5 673.5 L891.8 669.0 L892.8 666.5 L891.8 663.8 L891.8 645.0 L895.5 639.5 L896.8 636.8 L896.5 632.2 L892.0 628.2 L888.0 619.5 L884.8 609.8 L884.8 606.0 Z"
+            />
+          </g>
+          <text id="yuLab" x="490" y="333" text-anchor="middle">Yugoslavia</text>
+        </svg>
+        <div id="fell10" class="disp2"><span class="g">In 1991</span> Yugoslavia fell apart</div>
+        <p class="small" id="t10">
+          Mura lost its biggest market almost overnight. It sent 95 percent of its production abroad
+          and sewed more and more for other brands, such as Hugo Boss,
+          <span class="u hv" data-img="assets/h10_adidas.webp">Adidas</span> and Saint Laurent. New
+          logos, new brands, stores in Kyiv and
+          <span class="u hv" data-img="assets/h10_moscow.webp">Moscow</span>: Mura was searching for
+          an identity it no longer had.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="ch dk" id="c11" data-title="11 Bankruptcy" data-silent>
+      <div class="stage">
+        <div id="pr11">
+          <img
+            src="assets/protest2.webp"
+            alt="Mura workers protesting in Murska Sobota, with banners and signs"
+            width="1512"
+            height="1041"
+          />
+        </div>
+        <div id="dk11"></div>
+        <h2 class="big" id="t11">
+          The court in Murska Sobota opened bankruptcy proceedings against Mura.
+          <span class="k">2,635 workers lost their jobs.</span> Only 650 stayed, in four smaller
+          companies that continued the work.
+        </h2>
+        <p class="capb">2 October 2009 • The sign reads: “Prekmurje, land of slaves”</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="ch dk pat" id="c12" data-title="12 Voices" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div class="stage">
+        <h2 id="h12" class="disp2"><span class="g">What they</span><br />remember</h2>
+        <blockquote class="note" style="--x: calc(var(--u) * 9.9); --y: 21.6vh; --r: -3deg">
+          “The union leaders were sold souls who looked<br />
+          after themselves, not the workers. Shameful.”
+        </blockquote>
+        <blockquote class="note" style="--x: calc(var(--u) * 59.7); --y: 65vh; --r: -2.5deg">
+          “Hard work in terrible heat, wonderful colleagues,<br />
+          secret spritzers, forbidden love… never forgotten!”
+        </blockquote>
+        <blockquote class="note" style="--x: calc(var(--u) * 34); --y: 43.5vh; --r: 2.5deg">
+          “Mura was a diamond. They had it, but they didn’t<br />
+          know how to keep polishing it while it still shone.”
+        </blockquote>
+        <p class="capb">From Mura Archive Facebook comments • 2026</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="ch dk" id="c13" data-title="13 What Remains" data-silent>
+      <div class="stage">
+        <video
+          id="v13"
+          src="assets/river13.mp4"
+          poster="assets/river13_poster.webp"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
+        <div id="gr13" aria-hidden="true"></div>
+        <div id="sh13"></div>
+        <p class="t13">
+          The label is gone, but Mura is not forgotten. It lives on in exhibitions, in photographs
+          and memories shared online.
+        </p>
+        <p class="t13">And in clothes still found in wardrobes and second-hand shops.</p>
+        <p class="t13">
+          In a time of fast fashion, it reminds us that clothes were once made close to home, by
+          people we knew.
+        </p>
+        <p class="t13">The river still flows.</p>
+        <p class="capb" id="cap13">
+          Video: Mura River Biosphere Reserve (Slovenia) • Simon Veberič (YouTube)
+        </p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="ch pat dk" id="c14" data-title="14 Label Archive" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div id="lab14">
+        <h2 class="big">Still in the <span class="k">wardrobe?</span></h2>
+        <p class="small sub">
+          Do you still have a Mura label at <span class="xb">home?</span> Send us a photo and add it
+          to this <span class="xb">archive.</span>
+        </p>
+      </div>
+      <div id="lg14" aria-label="Mura clothing labels"></div>
+      <div id="cta14">
+        <a
+          class="btn"
+          href="mailto:thestoryofmura@proton.me?subject=My%20Mura%20label%20for%20the%20archive&amp;body=Hello%2C%0A%0Ahere%20is%20a%20photo%20of%20my%20Mura%20label%20for%20The%20Story%20of%20Mura%20archive.%0A%0A(Please%20attach%20the%20photo%20before%20sending.)%0A%0A"
+          >Send a photo
+          <svg class="chv" viewBox="0 0 10 16" width="9" height="14" aria-hidden="true">
+            <path d="M2 2L8 8L2 14" /></svg
+        ></a>
+        <p class="small">
+          or email
+          <a
+            href="mailto:thestoryofmura@proton.me?subject=My%20Mura%20label%20for%20the%20archive&amp;body=Hello%2C%0A%0Ahere%20is%20a%20photo%20of%20my%20Mura%20label%20for%20The%20Story%20of%20Mura%20archive.%0A%0A(Please%20attach%20the%20photo%20before%20sending.)%0A%0A"
+            >thestoryofmura@proton.me</a
+          >
+        </p>
+      </div>
+    </section>
+    <div id="rot" aria-hidden="true">
+      <figure>
+        <img
+          src="assets/care_label.webp"
+          alt="Mura care label: please turn your device upright to continue the story"
+          width="1800"
+          height="1013"
+        />
+      </figure>
+    </div>
+    <div id="lbx" role="dialog" aria-modal="true" aria-label="Mura label" data-lenis-prevent>
+      <div class="bd"></div>
+      <figure>
+        <img alt="Mura clothing label" /><button
+          type="button"
+          class="ar lt x"
+          id="lbX"
+          aria-label="Close"
+        >
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23.5" />
+            <path d="M17 17L31 31M31 17L17 31" />
+          </svg>
+        </button>
+      </figure>
+      <button type="button" class="ar lt" id="lbL" aria-label="Previous label">
+        <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23.5" />
+          <path d="M27 32L17 24L27 16" />
+        </svg></button
+      ><button type="button" class="ar lt" id="lbR" aria-label="Next label">
+        <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23.5" />
+          <path d="M21 32L31 24L21 16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 15 -->
+    <div id="topfade" aria-hidden="true"></div>
+    <section class="ch pat dk" id="c15" data-title="15 Sources &amp; Credits" data-silent>
+      <div class="patG" aria-hidden="true"></div>
+      <div class="patP" aria-hidden="true"></div>
+      <div class="patH" aria-hidden="true"></div>
+      <div id="foot">
+        <h2 class="big">Sources</h2>
+        <div id="srcs">
+          <div class="sg">
+            <h4>#</h4>
+            <p>
+              <a
+                href="https://www.24ur.com/ekskluziv/tuja-scena/mura-oblekla-jaggerja.html"
+                target="_blank"
+                rel="noopener"
+                >24ur.com. “Mura oblekla Jaggerja.” <i>24ur.com</i>, July 14, 2006.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>A</h4>
+            <p>
+              <a
+                href="https://pixabay.com/music/nostalgie-nostalgic-511878/"
+                target="_blank"
+                rel="noopener"
+                >AtlasAudio. “Nostalgic.” Music track. <i>Pixabay</i>.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>B</h4>
+            <p>
+              <a
+                href="https://slovenskenovice.delo.si/novice/slovenija/mura-od-majhne-krojacnice-do-velike-bolecine-foto"
+                target="_blank"
+                rel="noopener"
+                >Bedek, Andrej. “Mura: od majhne krojačnice do velike bolečine (FOTO).”
+                <i>Slovenske novice</i>, October 9, 2025.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://en.wikipedia.org/wiki/File:Teritorialci_so_z_armbrustom_zadeli_tank_v_kri%C5%BEi%C5%A1%C4%8Du_pred_MMP_Ro%C5%BEna_Dolina..jpg"
+                target="_blank"
+                rel="noopener"
+                >Božič, Peter. “Teritorialci so z armbrustom zadeli tank v križišču pred MMP Rožna
+                Dolina.” Photograph, 1991. <i>Wikimedia Commons</i>.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>F</h4>
+            <p>
+              Fujs, Metka, and Zdenka Ščančar.
+              <i>Mura – odprto: Ustvarjalni svet soboške modne konfekcije</i> [Mura – Open: The
+              Creative World of Murska Sobota’s Ready-to-Wear Fashion]. Murska Sobota: Pomurski
+              muzej Murska Sobota, 2012.
+            </p>
+          </div>
+          <div class="sg">
+            <h4>G</h4>
+            <p>
+              <a href="https://vercel.com/font" target="_blank" rel="noopener"
+                >Geist typeface. Vercel. SIL Open Font License.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://charterforcompassion.org/arts/arts/online-exhibits/vukovar.html/title/a-story-about-"
+                target="_blank"
+                rel="noopener"
+                >Glavašević, Siniša. “A Story about a City.” Vukovar, November 1991.
+                <i>Charter for Compassion</i>, online exhibition.</a
+              >
+            </p>
+            <p>
+              Google Gemini (Gemini 4 Hydrogen). Conversion of original prices into approximate 2026
+              euro equivalents, based on historical purchasing power and average net monthly wages.
+            </p>
+          </div>
+          <div class="sg">
+            <h4>K</h4>
+            <p>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Serb_T-55_Battle_of_the_Barracks.JPG"
+                target="_blank"
+                rel="noopener"
+                >Kos93. “Serb T-55, Battle of the Barracks.” Photograph.
+                <i>Wikimedia Commons</i>.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.24ur.com/novice/gospodarstvo/mura-drzavna-pomoc-prepozno.html"
+                target="_blank"
+                rel="noopener"
+                >Križnar, Polona. “Mura: Državna pomoč prepozno.” <i>24ur.com</i>, January 14,
+                2004.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>L</h4>
+            <p>
+              <a
+                href="https://pixabay.com/sound-effects/natur-gently-flowing-river-643094/"
+                target="_blank"
+                rel="noopener"
+                >loswin23. “Gently Flowing River.” Sound effect. <i>Pixabay</i>, November 30,
+                2026.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>M</h4>
+            <p>
+              <a href="https://maps-for-free.com" target="_blank" rel="noopener"
+                >Maps-for-free. Relief map of the Mura river basin. Exported November 19, 2026.</a
+              >
+            </p>
+            <p>
+              Mura. <i>Mura 50 let</i> [Mura 50 Years]. Murska Sobota: Tovarna oblačil in perila
+              Mura, 1975.
+            </p>
+            <p>Mura. <i>Mura, European Fashion Design.</i> Murska Sobota: Mura, 1995.</p>
+            <p>
+              <a href="https://www.facebook.com/mura.arhiv" target="_blank" rel="noopener"
+                >Mura Arhiv. Photographs, catalogues, advertisements, videos and comments.
+                <i>Facebook</i>, 2024–2026.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>N</h4>
+            <p>Nano Banana Pro (Google). Generated image of the mannequin.</p>
+            <p>
+              <a
+                href="https://svet24.si/clanek/tovarna-mura-mura-arhiv-1385350"
+                target="_blank"
+                rel="noopener"
+                >Nemeš, Damjana. “Foto: V spomin na tovarno Mura in njeno dediščino.” <i>Svet24</i>,
+                November 30, 2024.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>P</h4>
+            <p>
+              <a
+                href="https://www.pokarh-mb.si/razstave/iz-mure-z-ljubeznijo-1925-2025"
+                target="_blank"
+                rel="noopener"
+                >Pokrajinski arhiv Maribor. “Iz Mure z ljubeznijo 1925–2025.” Exhibition, Murska
+                Sobota, 2025.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.pomurec.com/vsebina/81654/FOTO_in_VIDEO__Mura_izbrisana_s_spleta__Kje_so_ostali_spomini_na_tekstilno_ikono"
+                target="_blank"
+                rel="noopener"
+                >Pomurec.com. “FOTO in VIDEO: Mura izbrisana s spleta: Kje so ostali spomini na
+                tekstilno ikono?” <i>Pomurec.com</i>, September 22, 2024.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.pomurec.com/vsebina/87701/Zaton_tekstilnega_velikana__Mura_od_osemdesetih_do_propada_(1980%E2%80%932009)"
+                target="_blank"
+                rel="noopener"
+                >Pomurec.com. “Zaton tekstilnega velikana: Mura od osemdesetih do propada
+                (1980–2009).” <i>Pomurec.com</i>, April 24, 2025.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.pomurski-muzej.si/pages/posts/mura-open-705.php"
+                target="_blank"
+                rel="noopener"
+                >Pomurski muzej Murska Sobota. “Mura Open.” Exhibition, May 22 – September 1,
+                2013.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>R</h4>
+            <p>
+              <a
+                href="https://www.rtvslo.si/zabava-in-slog/popkultura/moda/mura-oblaci-znane-slovence/175605"
+                target="_blank"
+                rel="noopener"
+                >RTV SLO MMC. “Mura oblači znane Slovence.” <i>RTV SLO</i>, July 19, 2006.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>S</h4>
+            <p>
+              <a
+                href="https://siol.net/galleries/gallery-47794/?image=5"
+                target="_blank"
+                rel="noopener"
+                >SiolNET. “Pomurci s shodom izrazili podporo delavcem Mure.” Photo gallery.
+                <i>Siol.net</i>.</a
+              >
+            </p>
+            <p>
+              Snoj, Marko. <i>Etimološki slovar slovenskih zemljepisnih imen</i> [Etymological
+              Dictionary of Slovenian Geographical Names]. Ljubljana: Modrijan, 2009, 274–275.
+            </p>
+            <p>
+              Sočič, Ludvik. <i>Mura 1925–1985.</i> Murska Sobota: Tovarna oblačil in perila Mura,
+              1985.
+            </p>
+            <p>
+              <a
+                href="https://english.sta.si/1433126/court-launches-receivership-of-mura-and-two-subsidiaries"
+                target="_blank"
+                rel="noopener"
+                >STA. “Court Launches Receivership of Mura and Two Subsidiaries.” <i>STA</i>,
+                October 2, 2009.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://english.sta.si/2655808/third-incarnation-of-apparel-giant-mura-goes-bust"
+                target="_blank"
+                rel="noopener"
+                >STA. “Third Incarnation of Apparel Giant Mura Goes Bust.” <i>STA</i>, July 8,
+                2019.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://svet24.si/novice/razstava-100-let-tovarne-mura-1824822"
+                target="_blank"
+                rel="noopener"
+                >Svet24. “Foto: Ob 100-letnici tekstilne tovarne Mura odprli razstavo.”
+                <i>Svet24</i>, September 25, 2025.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>T</h4>
+            <p>
+              <a
+                href="https://www.magnific.com/free-psd/blank-white-tag-with-jute-twine_408655592.htm"
+                target="_blank"
+                rel="noopener"
+                >tohamina. “Blank White Tag with Jute Twine.” Designed by tohamina –
+                Magnific.com.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.theguardian.com/world/from-the-archive-blog/2018/jul/13/siege-of-sarajevo-ian-traynor-maggie-okane-1993"
+                target="_blank"
+                rel="noopener"
+                >Traynor, Ian, and Maggie O’Kane. “The Siege of Sarajevo – Archive, 1993.”
+                <i>The Guardian</i>, July 13, 2018. Photograph: Mike Persson/AFP/Getty Images.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>V</h4>
+            <p>
+              <a
+                href="https://pixabay.com/sound-effects/technologie-vintage-factory-machine-327781/"
+                target="_blank"
+                rel="noopener"
+                >“Vintage Factory Machine.” Sound effect. <i>Pixabay</i>, April 16, 2025.</a
+              >
+            </p>
+            <p>
+              <a href="https://www.youtube.com/watch?v=807T00gmzLo" target="_blank" rel="noopener"
+                >Veberič, Simon. “Mura River Biosphere Reserve (Slovenia).” <i>YouTube</i>, January
+                6, 2022.</a
+              >
+            </p>
+          </div>
+          <div class="sg">
+            <h4>W</h4>
+            <p>
+              <a href="https://en.wikipedia.org/wiki/Mur_(river)" target="_blank" rel="noopener"
+                >Wikipedia. “Mur (river).”</a
+              >
+            </p>
+          </div>
+        </div>
+        <div id="cred">
+          <h4>Credits</h4>
+          <p>
+            This website was created as part of the master’s thesis Stories Worth Scrolling:
+            Narrative UX and Interactive Web Storytelling in the Case of Mura, Once Slovenia’s Most
+            Iconic Fashion Brand, FH JOANNEUM Graz, 2026.
+          </p>
+          <p class="cp">© Veronika Poštrak</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
